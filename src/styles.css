@@ -16,6 +16,31 @@
      Alle Komponenten haengen daran, deshalb genuegt diese Zeile.
      Monospace bleibt unberuehrt, Inter hat keine Monospace-Variante. */
   --kern-typography-font-family-default: "Inter", sans-serif;
+
+  /* Aktionsfarbe eine Stufe dunkler: KERN legt im hellen Schema
+     darkblue-700 fest, hier ist es darkblue-800. Ein Wert aus derselben
+     KERN-Palette, keine eigene Farbe. Dunkler heisst hier auch leiser. */
+  --kern-color-action-default: var(--kern-color-darkblue-800);
+}
+
+/* Im dunklen Schema bleibt KERNs Zuordnung stehen. Sie ist dort nicht
+   Geschmack, sondern Kontrast: auf schwarzem Grund braucht die Aktionsfarbe
+   Helligkeit. Ohne diese drei Regeln wuerde die Zeile oben sie ueberschreiben,
+   weil sie dieselbe Spezifitaet hat und spaeter im Stylesheet steht. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-kern-theme="light"]) {
+    --kern-color-action-default: var(--kern-color-darkblue-300);
+  }
+}
+
+[data-kern-theme="dark"],
+.kern-dark {
+  --kern-color-action-default: var(--kern-color-darkblue-300);
+}
+
+[data-kern-theme="light"],
+.kern-light {
+  --kern-color-action-default: var(--kern-color-darkblue-800);
 }
 
 html {

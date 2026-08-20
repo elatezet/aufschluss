@@ -217,7 +217,11 @@ Regeln:
 vorbehalten. Um jede Trennlinie steht Luft, mindestens 24px.
 
 **Die Aktionsfarbe markiert Aktionen.** Links, Knöpfe und die aktive Marke in
-der Navigation, nichts sonst. Der Kopf ist eine neutrale Fläche; eine
+der Navigation, nichts sonst. Sie steht im hellen Schema eine Stufe dunkler als
+KERNs Voreinstellung, `darkblue-800` statt `darkblue-700`, weil 700 als Fläche
+zu laut auftritt. Im dunklen Schema bleibt KERNs `darkblue-300` stehen: dort ist
+die Wahl Kontrast und nicht Geschmack. Beide Werte kommen aus der KERN-Palette,
+es entsteht keine eigene Farbe. Der Kopf ist eine neutrale Fläche; eine
 vollflächige Aktionsfarbe dort trägt keine Bedeutung und übertönt, was darunter
 steht. Der aktive Tab zeigt die Fläche seines Panels und eine schmale Marke
 oben statt eines blauen Blocks.
