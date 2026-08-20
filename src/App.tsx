@@ -30,11 +30,19 @@ function WstfBadge({ modus }: { modus: Sprachmodus }) {
     [modus]
   );
   return (
-    <p className="wstf-badge">
-      <strong>Lesbarkeit (Wiener Sachtextformel): {ergebnis.wert.toLocaleString("de-DE")}</strong>{" "}
-      – entspricht etwa Schulstufe {Math.round(ergebnis.wert)} · mittlere Satzlänge{" "}
-      {ergebnis.mittlereSatzlaenge.toLocaleString("de-DE")} Wörter
-    </p>
+    <div className="wstf-badge kern-alert kern-alert--info">
+      <div className="kern-alert__header">
+        <span className="kern-icon kern-icon--info" aria-hidden="true" />
+        <p className="kern-title kern-body kern-body--small">
+          <strong>
+            Lesbarkeit (Wiener Sachtextformel):{" "}
+            {ergebnis.wert.toLocaleString("de-DE")}
+          </strong>{" "}
+          – entspricht etwa Schulstufe {Math.round(ergebnis.wert)} · mittlere
+          Satzlänge {ergebnis.mittlereSatzlaenge.toLocaleString("de-DE")} Wörter
+        </p>
+      </div>
+    </div>
   );
 }
 
@@ -55,7 +63,9 @@ function OriginaltextBlock({ text, markiert }: { text: string; markiert: boolean
 function AbschnittView({ abschnitt, modus }: { abschnitt: Abschnitt; modus: Sprachmodus }) {
   return (
     <section aria-labelledby={`${modus}-${abschnitt.id}`}>
-      <h3 id={`${modus}-${abschnitt.id}`}>{abschnitt.titel}</h3>
+      <h3 className="kern-heading-small" id={`${modus}-${abschnitt.id}`}>
+        {abschnitt.titel}
+      </h3>
       {abschnitt.blocks.map((block, i) => {
         switch (block.kind) {
           case "absatz":
@@ -73,23 +83,43 @@ function AbschnittView({ abschnitt, modus }: { abschnitt: Abschnitt; modus: Spra
           case "tabelle":
             return (
               <div key={i} className="tabelle-wrapper">
-                <table>
+                <table className="kern-table kern-table--small">
                   <caption className="visually-hidden">
                     Berechnung des Wohngeldes im Musterfall
                   </caption>
                   <thead>
-                    <tr>
-                      <th scope="col">Position</th>
-                      <th scope="col" className="zahl">Wert</th>
-                      {modus === "amtlich" && <th scope="col">Rechtsgrundlage</th>}
+                    <tr className="kern-table__row">
+                      <th scope="col" className="kern-table__header">
+                        Position
+                      </th>
+                      <th
+                        scope="col"
+                        className="kern-table__header kern-table__header--numeric"
+                      >
+                        Wert
+                      </th>
+                      {modus === "amtlich" && (
+                        <th scope="col" className="kern-table__header">
+                          Rechtsgrundlage
+                        </th>
+                      )}
                     </tr>
                   </thead>
-                  <tbody>
+                  <tbody className="kern-table__body">
                     {block.zeilen.map((zeile) => (
-                      <tr key={zeile.label} className={`zeile-${zeile.typ}`}>
-                        <th scope="row">{zeile.label}</th>
-                        <td className="zahl">{zeile.wert}</td>
-                        {modus === "amtlich" && <td>{zeile.norm ?? ""}</td>}
+                      <tr
+                        key={zeile.label}
+                        className={`kern-table__row zeile-${zeile.typ}`}
+                      >
+                        <th scope="row" className="kern-table__header">
+                          {zeile.label}
+                        </th>
+                        <td className="kern-table__cell kern-table__cell--numeric">
+                          {zeile.wert}
+                        </td>
+                        {modus === "amtlich" && (
+                          <td className="kern-table__cell">{zeile.norm ?? ""}</td>
+                        )}
                       </tr>
                     ))}
                   </tbody>
@@ -106,7 +136,7 @@ function BescheidDokument({ modus }: { modus: Sprachmodus }) {
   const abschnitte = renderAbschnitte(musterfall, modus);
   const meta = musterfall.meta;
   return (
-    <article className="bescheid-dokument" lang="de">
+    <article className="bescheid-dokument kern-card" lang="de">
       <header className="bescheid-kopf">
         <p className="behoerde">
           <strong>{meta.behoerde.name}</strong>
@@ -123,7 +153,9 @@ function BescheidDokument({ modus }: { modus: Sprachmodus }) {
           <br />
           {musterfall.adressat.anschrift}
         </p>
-        <h2 className="betreff">{betreff(musterfall, modus)}</h2>
+        <h2 className="betreff kern-heading-medium">
+          {betreff(musterfall, modus)}
+        </h2>
         {modus === "alltag" && (
           <p className="anrede">Guten Tag, Frau Beispiel,</p>
         )}
@@ -163,7 +195,9 @@ function MaschinenformatView() {
       <div className="schalter-gruppe" role="group" aria-label="Datensatz oder Schema anzeigen">
         <button
           type="button"
-          className={zeige === "datensatz" ? "schalter aktiv" : "schalter"}
+          className={`kern-btn ${
+            zeige === "datensatz" ? "kern-btn--primary" : "kern-btn--secondary"
+          }`}
           aria-pressed={zeige === "datensatz"}
           onClick={() => setZeige("datensatz")}
         >
@@ -171,7 +205,9 @@ function MaschinenformatView() {
         </button>
         <button
           type="button"
-          className={zeige === "schema" ? "schalter aktiv" : "schalter"}
+          className={`kern-btn ${
+            zeige === "schema" ? "kern-btn--primary" : "kern-btn--secondary"
+          }`}
           aria-pressed={zeige === "schema"}
           onClick={() => setZeige("schema")}
         >
@@ -213,15 +249,25 @@ export default function App() {
           <p className="app-untertitel">Demonstrator: Bescheid als Datensatz</p>
         </div>
       </header>
-      <div className="musterfall-banner" role="note">
+      <div className="musterfall-banner">
         <div className="inhalt-breite">
-          <strong>Fiktiver Musterfall.</strong> Alle Personen, Aktenzeichen und
-          Beträge sind erfunden und nur an realistischen Größenordnungen
-          orientiert. Der Demonstrator zeigt die Struktur, nicht die Berechnung.
+          <div className="kern-alert kern-alert--warning" role="note">
+            <div className="kern-alert__header">
+              <span className="kern-icon kern-icon--warning" aria-hidden="true" />
+              <p className="kern-title kern-body kern-body--small">
+                <strong>Fiktiver Musterfall.</strong> Alle Personen,
+                Aktenzeichen und Beträge sind erfunden und nur an realistischen
+                Größenordnungen orientiert. Der Demonstrator zeigt die Struktur,
+                nicht die Berechnung.
+              </p>
+            </div>
+          </div>
         </div>
       </div>
       <main id="hauptinhalt" className="inhalt-breite">
-        <h1>Ein Wohngeld-Bescheid, drei gleichberechtigte Ansichten</h1>
+        <h1 className="kern-heading-large">
+          Ein Wohngeld-Bescheid, drei gleichberechtigte Ansichten
+        </h1>
         <p className="einleitung">
           Der Bescheid existiert hier als strukturierter, offener Datensatz
           (JSON-Schema v0). Aus dieser einen Quelle entstehen deterministisch:
@@ -289,8 +335,8 @@ export default function App() {
           <p>
             aufschluss-Demonstrator · Open Source unter EUPL-1.2 · Beitrag zur
             SPRIND/BMDS-Mission "Deutschland, was geht?" (Problemfeld: Verwaltung
-            in Alltagssprache) · UI orientiert am KERN-UX-Standard der deutschen
-            Verwaltung
+            in Alltagssprache) · gebaut mit dem KERN-UX-Designsystem der
+            deutschen Verwaltung (@kern-ux/native)
           </p>
         </div>
       </footer>

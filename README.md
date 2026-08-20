@@ -47,7 +47,7 @@ src/lib/render.ts             Deterministischer Multi-Renderer: läuft über die
                               Baustein-Referenzen des Datensatzes, schlägt das
                               Sprachpaar nach, setzt Parameter ein
         │
-src/App.tsx                   Drei Ansichten (Tabs), KERN-nahe UI,
+src/App.tsx                   Drei Ansichten (Tabs), KERN-Komponenten,
                               barrierefreies Tab-Pattern
 ```
 
@@ -80,9 +80,19 @@ npm run screenshots  # Playwright-Screenshots je Ansicht (Preview muss laufen)
 ```
 
 Stack: Vite + React + TypeScript, kein Backend, keine externen Ressourcen zur Laufzeit
-(CSP-fest). UI orientiert am KERN-UX-Standard der deutschen Verwaltung (zur Bauzeit war
-kein KERN-npm-Paket aus der Sandbox erreichbar; die Tokens sind KERN-nah selbst gesetzt:
-System-Fonts, hohe Kontraste, sichtbarer Fokus, nüchterne Behörden-Anmutung).
+(CSP-fest).
+
+**UI im KERN-Designsystem der deutschen Verwaltung** (`@kern-ux/native`, EUPL-1.2, aus
+gitlab.opencode.de/kern-ux). Verwendet werden die KERN-Komponenten Alert, Card, Table,
+Button, Heading und Body sowie durchgehend die KERN-Tokens für Farbe, Typografie und
+Abstände; eigene Farb-, Schrift- und Abstandswerte gibt es nicht. Hell- und
+Dunkeldarstellung kommen dadurch aus KERN (`prefers-color-scheme`). Schrift ist Fira Sans,
+lokal gebundelt statt per CDN, damit die CSP-Festigkeit erhalten bleibt.
+
+Für den Ansichts-Umschalter liefert KERN keine Tab-Komponente; das Tab-Pattern
+(`role="tablist"` mit Pfeiltasten-Navigation) ist daher eigenimplementiert und nur mit
+KERN-Tokens gestaltet. Die KERN-Kopfzeile mit Bundesflagge wird bewusst **nicht** genutzt,
+weil dieser Demonstrator kein amtliches Angebot ist.
 
 ## Lizenz und Ausblick
 

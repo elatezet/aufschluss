@@ -1,6 +1,13 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App";
+
+// KERN-UX Designsystem der deutschen Verwaltung (EUPL-1.2, @kern-ux/native).
+// Lokal gebundelt, keine CDN-Abhaengigkeit zur Laufzeit (CSP-fest).
+import "@kern-ux/native/dist/kern.min.css";
+import "@kern-ux/native/dist/fonts/fira-sans.css";
+
+// Projektspezifische Ergaenzungen, ausschliesslich auf KERN-Tokens aufgebaut.
 import "./styles.css";
 
 createRoot(document.getElementById("root")!).render(
