@@ -70,15 +70,6 @@ body {
   font-size: var(--kern-font-size-16);
 }
 
-/* Musterfall-Hinweis: KERN-Alert, hier nur die Randbreite fuer die Bandwirkung */
-.musterfall-banner {
-  padding: var(--kern-metric-space-small) 0;
-}
-
-.musterfall-banner .kern-alert {
-  padding: var(--kern-metric-space-small) var(--kern-metric-space-default);
-}
-
 main {
   padding: var(--kern-metric-space-large) var(--kern-metric-space-default)
     var(--kern-metric-space-3x-large);
@@ -133,10 +124,53 @@ main {
   margin-top: 0;
 }
 
-/* Lesbarkeits-Anzeige */
-.wstf-badge {
-  display: inline-block;
+/* Lesbarkeits-Anzeige: leise Zeile, Erklaerung hinter (i).
+   Dauerinformation braucht keine Alert-Komponente. */
+.wstf {
   margin: 0 0 var(--kern-metric-space-default);
+  font-size: var(--kern-font-size-14);
+  color: var(--kern-color-layout-text-muted);
+}
+
+.wstf > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kern-metric-space-x-small);
+  cursor: pointer;
+  list-style: none;
+  width: fit-content;
+}
+
+.wstf > summary::-webkit-details-marker {
+  display: none;
+}
+
+.wstf-wert {
+  font-variant-numeric: tabular-nums;
+}
+
+.wstf-info {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.05rem;
+  height: 1.05rem;
+  border: var(--kern-metric-border-width-light) solid
+    var(--kern-color-layout-border);
+  border-radius: 50%;
+  font-size: var(--kern-font-size-12);
+  font-style: italic;
+  line-height: 1;
+}
+
+.wstf > summary:hover .wstf-info {
+  border-color: var(--kern-color-layout-text-default);
+  color: var(--kern-color-layout-text-default);
+}
+
+.wstf-detail {
+  margin: var(--kern-metric-space-x-small) 0 0;
+  max-width: var(--kern-736);
 }
 
 /* Bescheid-Dokument */

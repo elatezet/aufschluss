@@ -30,19 +30,21 @@ function WstfBadge({ modus }: { modus: Sprachmodus }) {
     [modus]
   );
   return (
-    <div className="wstf-badge kern-alert kern-alert--info">
-      <div className="kern-alert__header">
-        <span className="kern-icon kern-icon--info" aria-hidden="true" />
-        <p className="kern-title kern-body kern-body--small">
-          <strong>
-            Lesbarkeit (Wiener Sachtextformel):{" "}
-            {ergebnis.wert.toLocaleString("de-DE")}
-          </strong>{" "}
-          – entspricht etwa Schulstufe {Math.round(ergebnis.wert)} · mittlere
-          Satzlänge {ergebnis.mittlereSatzlaenge.toLocaleString("de-DE")} Wörter
-        </p>
-      </div>
-    </div>
+    <details className="wstf">
+      <summary>
+        <span className="wstf-wert">
+          Lesbarkeit {ergebnis.wert.toLocaleString("de-DE")}
+        </span>
+        <span className="wstf-info" aria-hidden="true">
+          i
+        </span>
+      </summary>
+      <p className="wstf-detail">
+        Wiener Sachtextformel, gemessen über die Fassung in dieser Ansicht.
+        Entspricht etwa Schulstufe {Math.round(ergebnis.wert)}, mittlere
+        Satzlänge {ergebnis.mittlereSatzlaenge.toLocaleString("de-DE")} Wörter.
+      </p>
+    </details>
   );
 }
 
@@ -249,21 +251,6 @@ export default function App() {
           <p className="app-untertitel">Demonstrator: Bescheid als Datensatz</p>
         </div>
       </header>
-      <div className="musterfall-banner">
-        <div className="inhalt-breite">
-          <div className="kern-alert kern-alert--warning" role="note">
-            <div className="kern-alert__header">
-              <span className="kern-icon kern-icon--warning" aria-hidden="true" />
-              <p className="kern-title kern-body kern-body--small">
-                <strong>Fiktiver Musterfall.</strong> Alle Personen,
-                Aktenzeichen und Beträge sind erfunden und nur an realistischen
-                Größenordnungen orientiert. Der Demonstrator zeigt die Struktur,
-                nicht die Berechnung.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
       <main id="hauptinhalt" className="inhalt-breite">
         <h1 className="kern-heading-large">
           Ein Wohngeld-Bescheid, dreimal aus demselben Datensatz ausgegeben
@@ -336,7 +323,8 @@ export default function App() {
             aufschluss-Demonstrator · Open Source unter EUPL-1.2 · Beitrag zur
             SPRIND/BMDS-Mission "Deutschland, was geht?" (Problemfeld: Verwaltung
             in Alltagssprache) · gebaut mit dem KERN-UX-Designsystem der
-            deutschen Verwaltung (@kern-ux/native)
+            deutschen Verwaltung (@kern-ux/native) · fiktiver Musterfall, der
+            Demonstrator zeigt die Struktur und rechnet kein Wohngeld
           </p>
         </div>
       </footer>
