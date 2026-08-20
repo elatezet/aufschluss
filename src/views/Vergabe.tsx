@@ -215,7 +215,10 @@ export function Vergabe() {
         Förderung braucht er nicht.
       </p>
 
-      <div className="tabs" role="tablist" aria-label="Sichten in der Vergabe">
+      <p className="feld-marke" id="marke-ansicht-vergabe">
+        Ansicht
+      </p>
+      <div className="tabs" role="tablist" aria-labelledby="marke-ansicht-vergabe">
         {SEITEN.map((s) => (
           <button
             key={s.id}

@@ -146,7 +146,10 @@ export function Verwaltung() {
         Das Fachverfahren bleibt, wie es ist.
       </p>
       <FallSchalter />
-      <div className="tabs" role="tablist" aria-label="Ansichten der Sachbearbeitung">
+      <p className="feld-marke" id="marke-ansicht-verwaltung">
+        Ansicht
+      </p>
+      <div className="tabs" role="tablist" aria-labelledby="marke-ansicht-verwaltung">
         {MODI.map((m) => (
           <button
             key={m.id}

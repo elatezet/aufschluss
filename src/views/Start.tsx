@@ -52,7 +52,7 @@ export function Start({ gehe }: { gehe: (r: RouteId) => void }) {
           voraussetzen. Die Fachbegriffe kommen erst im Architekturbild. */}
       <div className="aufschlag">
         <section className="aufschlag-teil" aria-labelledby="das-problem">
-          <h2 className="aufschlag-marke" id="das-problem">
+          <h2 className="feld-marke" id="das-problem">
             Das Problem
           </h2>
           <p>
@@ -71,7 +71,7 @@ export function Start({ gehe }: { gehe: (r: RouteId) => void }) {
           </p>
         </section>
         <section className="aufschlag-teil" aria-labelledby="der-ansatz">
-          <h2 className="aufschlag-marke" id="der-ansatz">
+          <h2 className="feld-marke" id="der-ansatz">
             Der Ansatz
           </h2>
           <p>

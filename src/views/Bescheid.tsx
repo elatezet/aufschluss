@@ -210,7 +210,8 @@ function MaschinenformatView() {
         fallindividuelle Passagen stehen als Freitext darin, markiert mit{" "}
         <code>original: true</code>.
       </p>
-      <div className="schalter-gruppe" role="group" aria-label="Datensatz oder Schema anzeigen">
+      <p className="feld-marke" id="marke-json">Anzeigen</p>
+      <div className="schalter-gruppe" role="group" aria-labelledby="marke-json">
         <button
           type="button"
           className={`kern-btn ${
@@ -268,7 +269,10 @@ export function Bescheid() {
         Textbausteinen.
       </p>
       <FallSchalter />
-      <div className="tabs" role="tablist" aria-label="Ansichten des Bescheids">
+      <p className="feld-marke" id="marke-ausgabe">
+        Ausgabe
+      </p>
+      <div className="tabs" role="tablist" aria-labelledby="marke-ausgabe">
         {ANSICHTEN.map((a, i) => (
           <button
             key={a.id}

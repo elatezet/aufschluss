@@ -11,7 +11,7 @@ Das Designsystem ist **KERN-UX**, das Designsystem der deutschen Verwaltung
 lokal gebundelt; zur Laufzeit lädt die Anwendung keine externe Ressource.
 
 **Eine Abweichung ist bewusst gesetzt: die Schrift.** KERN legt Fira Sans fest,
-diese Anwendung nutzt Manrope. Begründung und Bedingungen stehen unter Schrift.
+diese Anwendung nutzt Inter. Begründung und Bedingungen stehen unter Schrift.
 Alles andere, also Farben, Abstände, Komponenten und Zustände, kommt unverändert
 aus KERN.
 
@@ -92,17 +92,18 @@ hält sich daran** – ein hart gesetztes `#fff` fällt im Dunkelmodus aus.
 
 ## Schrift
 
-Verwendet wird **Manrope** von Mikhail Sharanda unter der **SIL Open Font
-License 1.1**. Die Dateien liegen unter `src/fonts/manrope/`, der Lizenztext
-daneben als `OFL.txt`. Eine variable Datei je Subset, Gewichtsachse 200 bis 800,
-zusammen rund 75 KB; der Browser lädt nur die Subsets, die der Text braucht.
-Abgedeckt sind Latin, Latin Extended, Kyrillisch, Griechisch und Vietnamesisch.
-Arabisch fehlt und bräuchte eine eigene Familie.
+Verwendet wird **Inter** von Rasmus Andersson unter der **SIL Open Font
+License 1.1**. Die Dateien liegen unter `src/fonts/inter/`, der Lizenztext
+daneben als `OFL.txt`. Eine variable Datei je Subset, Gewichtsachse 100 bis 900,
+zusammen rund 230 KB; der Browser lädt nur die Subsets, die der Text braucht.
+Abgedeckt sind Latin, Latin Extended, Kyrillisch (auch erweitert), Griechisch
+(auch erweitert) und Vietnamesisch. Arabisch fehlt und bräuchte eine eigene
+Familie.
 
 Der Wechsel sitzt an der einen Fuge, die KERN dafür vorsieht: das Token
 `--kern-typography-font-family-default` ist bei KERN selbst nur ein Alias auf die
 konkrete Familie, und alle Komponenten hängen daran. Im Projekt-Layer wird es
-einmal umgelegt, das genügt. Monospace bleibt unberührt, Manrope hat keine
+einmal umgelegt, das genügt. Monospace bleibt unberührt, Inter hat keine
 Monospace-Variante.
 
 **Was dabei zu wissen ist:** KERN begründet die Wahl von Fira Sans mit
@@ -118,9 +119,15 @@ erreichbare Server. Für ein klonbares EUPL-Repo ist das ausgeschlossen. Bei
 Schriften entscheidet nicht der Preis, sondern das Recht zur Weitergabe.
 
 Geprüft wurde vor dem Wechsel: Tabellenziffern. Die Anwendung setzt in Tabellen,
-Fristen und Kennzahlen auf `font-variant-numeric: tabular-nums`. Bei Manrope
+Fristen und Kennzahlen auf `font-variant-numeric: tabular-nums`. Bei Inter
 gleicht das die Ziffernbreiten auf denselben Wert aus, gemessen im Browser, wie
 zuvor bei Fira Sans.
+
+**Zwischenstand für das Protokoll:** vor Inter lief der Demonstrator kurz auf
+Manrope, ebenfalls OFL. Der Wechsel auf Inter ist eine Entscheidung von David.
+Inter ist für Bedienoberflächen in kleinen Graden gezeichnet und deckt mehr
+Zeichen ab; der Preis ist Wiedererkennbarkeit, weil sie die verbreitetste
+Oberflächenschrift der letzten Jahre ist.
 
 ## Typografie
 
@@ -141,7 +148,7 @@ zuvor bei Fira Sans.
 
 ## Marke und Favicon
 
-Die Wortmarke ist der Schriftzug „aufschluss" in Manrope, Gewicht 600, weiss
+Die Wortmarke ist der Schriftzug „aufschluss" in Inter, Gewicht 600, weiss
 auf `--kern-color-action-default`. Das Favicon nimmt daraus die Glyphe `a`. Wird
 die Schrift gewechselt, wird das Favicon neu erzeugt.
 
@@ -161,6 +168,19 @@ keine CSS-Variablen stehen. Das Favicon trägt deshalb die *aufgelösten* Werte
 der beiden Tokens, `oklch(42.84% 0.1689 265.02)` und `oklch(100% 0 0)`. Ändert
 KERN diese Tokens, muss die Datei neu erzeugt werden; sie ist kein eigener
 Farbentscheid.
+
+## Beschriftung von Bedienelementen
+
+Jede Gruppe aus Umschaltern trägt eine **sichtbare** Beschriftung in der Klasse
+`.feld-marke`: „Musterfall" über dem Fall-Umschalter, „Ausgabe" über den
+Fassungen des Bescheids, „Ansicht" über den Umschaltern in Sachbearbeitung und
+Vergabe, „Anzeigen" über Datensatz und Schema. Vorher trugen diese Gruppen nur
+ein `aria-label`, also eine Beschriftung für Screenreader und keine für
+Sehende.
+
+Die sichtbare Beschriftung ist gleichzeitig der zugängliche Name: die Gruppe
+verweist mit `aria-labelledby` auf sie, statt daneben ein eigenes `aria-label`
+zu führen. Zwei Namen für dieselbe Gruppe driften auseinander.
 
 ## Abstände
 

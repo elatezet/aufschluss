@@ -6,9 +6,9 @@ import App from "./App";
 // Lokal gebundelt, keine CDN-Abhaengigkeit zur Laufzeit (CSP-fest).
 import "@kern-ux/native/dist/kern.min.css";
 
-// Schrift: Manrope (SIL Open Font License) statt der KERN-Vorgabe Fira Sans.
+// Schrift: Inter (SIL Open Font License) statt der KERN-Vorgabe Fira Sans.
 // Bewusste Abweichung, begruendet in docs/design.md. Lokal gebundelt.
-import "./fonts/manrope.css";
+import "./fonts/inter.css";
 
 // Projektspezifische Ergaenzungen, ausschliesslich auf KERN-Tokens aufgebaut.
 import "./styles.css";

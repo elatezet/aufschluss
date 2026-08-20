@@ -8,10 +8,13 @@ export function FallSchalter() {
 
   return (
     <div className="fallschalter">
+      <p className="feld-marke" id="marke-musterfall">
+        Musterfall
+      </p>
       <div
         className="fallschalter-gruppe"
         role="group"
-        aria-label="Musterfall auswählen"
+        aria-labelledby="marke-musterfall"
       >
         {FAELLE.map((f) => (
           <button

@@ -14,8 +14,8 @@
   /* Schriftwechsel an der einen Fuge, die KERN dafuer vorsieht: das
      Default-Token ist bei KERN selbst nur ein Alias auf die konkrete Familie.
      Alle Komponenten haengen daran, deshalb genuegt diese Zeile.
-     Monospace bleibt unberuehrt, Manrope hat keine Monospace-Variante. */
-  --kern-typography-font-family-default: "Manrope", sans-serif;
+     Monospace bleibt unberuehrt, Inter hat keine Monospace-Variante. */
+  --kern-typography-font-family-default: "Inter", sans-serif;
 }
 
 html {
@@ -147,21 +147,29 @@ main > h1 {
   margin: 0;
 }
 
-/* Marke statt Ueberschriftengroesse: die Ebene ist h2, die Optik bleibt eine
-   Auszeichnung, damit sie nicht mit der Seitenueberschrift konkurriert. */
-.aufschlag-marke {
-  margin: 0;
-  font-size: var(--kern-font-size-12);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--kern-color-layout-text-muted);
-  font-weight: var(--kern-typography-font-weight-label-default);
+/* Im Aufschlag traegt die Marke eine Ueberschriftenebene (h2), sieht aber aus
+   wie eine Auszeichnung, damit sie nicht mit der Seitenueberschrift
+   konkurriert. Der Abstand kommt aus dem gap der Spalte. */
+.aufschlag-teil .feld-marke {
+  margin-bottom: 0;
 }
 
 @media (max-width: 640px) {
   .aufschlag {
     grid-template-columns: 1fr;
   }
+}
+
+/* Kleine Beschriftung ueber einer Gruppe von Bedienelementen. Bisher trugen
+   die Umschalter nur ein aria-label, also eine Beschriftung fuer Screenreader
+   und keine fuer Sehende. */
+.feld-marke {
+  margin: 0 0 var(--kern-metric-space-x-small);
+  font-size: var(--kern-font-size-12);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--kern-color-layout-text-muted);
+  font-weight: var(--kern-typography-font-weight-label-default);
 }
 
 /* Ansichts-Umschalter. KERN liefert keine Tab-Komponente, daher eigenes
@@ -173,6 +181,10 @@ main > h1 {
   border-bottom: var(--kern-metric-border-width-default) solid
     var(--kern-color-layout-border);
   margin-top: var(--kern-metric-space-large);
+}
+
+.feld-marke + .tabs {
+  margin-top: 0;
 }
 
 .tab {
