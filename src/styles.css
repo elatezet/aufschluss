@@ -840,3 +840,29 @@ code {
   margin: 0;
   max-width: var(--kern-736);
 }
+
+/* ============================================================
+   Fall-Umschalter
+   ============================================================ */
+
+.fallschalter {
+  margin: var(--kern-metric-space-default) 0;
+  padding: var(--kern-metric-space-small) 0;
+  border-top: var(--kern-metric-border-width-light) solid
+    var(--kern-color-layout-border);
+  border-bottom: var(--kern-metric-border-width-light) solid
+    var(--kern-color-layout-border);
+}
+
+.fallschalter-gruppe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kern-metric-space-x-small);
+}
+
+.fallschalter-hinweis {
+  margin: var(--kern-metric-space-x-small) 0 0;
+  font-size: var(--kern-font-size-14);
+  color: var(--kern-color-layout-text-muted);
+  max-width: var(--kern-736);
+}

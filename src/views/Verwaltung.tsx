@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
-import { musterfall } from "../data/musterfall";
+import { useFall } from "../data/faelle";
+import { FallSchalter } from "../components/FallSchalter";
 import { alsFliesstext, renderAbschnitte } from "../lib/render";
 import { wienerSachtextformel } from "../lib/wstf";
 
@@ -15,18 +16,17 @@ const MODI: { id: Modus; label: string }[] = [
 ];
 
 function Gegenueberstellung() {
-  const amtlich = useMemo(
-    () => renderAbschnitte(musterfall, "amtlich"),
-    []
-  );
-  const alltag = useMemo(() => renderAbschnitte(musterfall, "alltag"), []);
+  const { fall } = useFall();
+  const b = fall.bescheid;
+  const amtlich = useMemo(() => renderAbschnitte(b, "amtlich"), [b]);
+  const alltag = useMemo(() => renderAbschnitte(b, "alltag"), [b]);
   const wAmtlich = useMemo(
-    () => wienerSachtextformel(alsFliesstext(musterfall, "amtlich")),
-    []
+    () => wienerSachtextformel(alsFliesstext(b, "amtlich")),
+    [b]
   );
   const wAlltag = useMemo(
-    () => wienerSachtextformel(alsFliesstext(musterfall, "alltag")),
-    []
+    () => wienerSachtextformel(alsFliesstext(b, "alltag")),
+    [b]
   );
 
   const paare = amtlich.map((a, i) => ({
@@ -76,7 +76,8 @@ function Gegenueberstellung() {
 }
 
 function Auskunft() {
-  const b = musterfall;
+  const { fall } = useFall();
+  const b = fall.bescheid;
   const abschnitte = useMemo(() => renderAbschnitte(b, "alltag"), [b]);
   const [offen, setOffen] = useState<string | null>(abschnitte[0]?.id ?? null);
 
@@ -144,6 +145,7 @@ export function Verwaltung() {
         Vorschau vor dem Versand und die Auskunft im Gespräch. Das Fachverfahren
         bleibt, wie es ist.
       </p>
+      <FallSchalter />
       <div className="tabs" role="tablist" aria-label="Ansichten der Sachbearbeitung">
         {MODI.map((m) => (
           <button

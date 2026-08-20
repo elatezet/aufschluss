@@ -13,13 +13,13 @@ const EINSTIEGE: Einstieg[] = [
     route: "bescheid",
     titel: "Der Bescheid",
     stand: "gebaut",
-    text: "Ein Wohngeld-Bescheid, dreimal aus demselben Datensatz ausgegeben: rechtssicherer Volltext, Alltagssprache und Maschinenformat. Mit gemessenem Lesbarkeitsunterschied.",
+    text: "Zwei Musterfälle, jeder dreimal aus demselben Datensatz ausgegeben: rechtssicherer Volltext, Alltagssprache und Maschinenformat. Die Bewilligung und die Rückforderung, bei der Unverständlichkeit Geld kostet.",
   },
   {
     route: "empfaenger",
     titel: "Was beim Empfänger ankommt",
     stand: "gebaut",
-    text: "Aus den Feldern Fristen, Rechtsbehelf und Mitteilungspflicht wird eine Liste mit Terminen und Restlaufzeiten. Der Nutzen des Datensatzes jenseits der Textfassung.",
+    text: "Aus den Feldern Fristen, Rechtsbehelf und Mitteilungspflicht wird eine Liste mit Terminen und Restlaufzeiten, dazu ein Kalender-Export. Bei der Rückforderung laufen zwei Fristen gleichzeitig.",
   },
   {
     route: "verwaltung",

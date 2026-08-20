@@ -4,38 +4,86 @@
   "title": "Bescheid (v0)",
   "description": "aufschluss v0 – ein Verwaltungsbescheid als strukturierter, offener Datensatz. Aus dieser einen Quelle entstehen deterministisch gleichberechtigte Renderings: rechtssicherer Volltext, Alltagssprache, Maschinenformat. Anschlussfaehig an FIM-Datenfelder/XOEV gedacht (Arbeitsstandard-Vorschlag, kein beschlossener Standard). Fallindividuelle Freitext-Passagen tragen das Flag original=true und werden in allen Sprach-Renderings unveraendert uebernommen, nie uebersetzt.",
   "type": "object",
-  "required": ["meta", "adressat", "tenor", "berechnung", "begruendung", "nebenbestimmungen", "fristen", "rechtsbehelf", "zustellung"],
+  "required": [
+    "meta",
+    "adressat",
+    "tenor",
+    "berechnung",
+    "begruendung",
+    "nebenbestimmungen",
+    "fristen",
+    "rechtsbehelf",
+    "zustellung"
+  ],
   "additionalProperties": false,
   "properties": {
     "meta": {
       "type": "object",
       "description": "Identifikation des Bescheids und der erlassenden Behoerde.",
-      "required": ["bescheidTyp", "leistung", "aktenzeichen", "datum", "behoerde", "musterfall"],
+      "required": [
+        "bescheidTyp",
+        "leistung",
+        "aktenzeichen",
+        "datum",
+        "behoerde",
+        "musterfall"
+      ],
       "properties": {
         "bescheidTyp": {
           "type": "string",
           "description": "Typ des Bescheids, z. B. wohngeld-bewilligung.",
-          "examples": ["wohngeld-bewilligung"]
+          "examples": [
+            "wohngeld-bewilligung"
+          ]
         },
         "leistung": {
           "type": "object",
-          "required": ["name", "rechtsgrundlage"],
+          "required": [
+            "name",
+            "rechtsgrundlage"
+          ],
           "properties": {
-            "name": { "type": "string", "description": "Bezeichnung der Leistung." },
-            "rechtsgrundlage": { "type": "string", "description": "Zentrale Rechtsgrundlage der Leistung." },
-            "fimLeistungsId": { "type": "string", "description": "Optionaler Verweis auf die FIM-Leistungs-ID (LeiKa)." }
+            "name": {
+              "type": "string",
+              "description": "Bezeichnung der Leistung."
+            },
+            "rechtsgrundlage": {
+              "type": "string",
+              "description": "Zentrale Rechtsgrundlage der Leistung."
+            },
+            "fimLeistungsId": {
+              "type": "string",
+              "description": "Optionaler Verweis auf die FIM-Leistungs-ID (LeiKa)."
+            }
           }
         },
-        "aktenzeichen": { "type": "string" },
-        "datum": { "type": "string", "format": "date", "description": "Datum des Bescheids." },
+        "aktenzeichen": {
+          "type": "string"
+        },
+        "datum": {
+          "type": "string",
+          "format": "date",
+          "description": "Datum des Bescheids."
+        },
         "behoerde": {
           "type": "object",
-          "required": ["name", "anschrift"],
+          "required": [
+            "name",
+            "anschrift"
+          ],
           "properties": {
-            "name": { "type": "string" },
-            "anschrift": { "type": "string" },
-            "kontakt": { "type": "string" },
-            "sachbearbeitung": { "type": "string" }
+            "name": {
+              "type": "string"
+            },
+            "anschrift": {
+              "type": "string"
+            },
+            "kontakt": {
+              "type": "string"
+            },
+            "sachbearbeitung": {
+              "type": "string"
+            }
           }
         },
         "musterfall": {
@@ -47,54 +95,133 @@
     "adressat": {
       "type": "object",
       "description": "Empfaengerin/Empfaenger des Bescheids.",
-      "required": ["name", "anschrift"],
+      "required": [
+        "name",
+        "anschrift"
+      ],
       "properties": {
-        "name": { "type": "string" },
-        "anschrift": { "type": "string" }
+        "name": {
+          "type": "string"
+        },
+        "anschrift": {
+          "type": "string"
+        }
+      }
+    },
+    "betreff": {
+      "type": "object",
+      "description": "Betreffzeile als Baustein-Referenz. Der Wortlaut liegt in der Baustein-Bibliothek, nicht im Datensatz.",
+      "required": [
+        "bausteinId"
+      ],
+      "properties": {
+        "bausteinId": {
+          "type": "string"
+        },
+        "parameter": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
       }
     },
     "tenor": {
       "type": "object",
       "description": "Die Entscheidung selbst (Verfuegungssatz) als strukturierte Felder.",
-      "required": ["entscheidung", "bausteine"],
+      "required": [
+        "entscheidung",
+        "bausteine"
+      ],
       "properties": {
         "entscheidung": {
           "type": "string",
-          "enum": ["bewilligung", "teilbewilligung", "ablehnung", "aufhebung", "aenderung"]
+          "enum": [
+            "bewilligung",
+            "teilbewilligung",
+            "ablehnung",
+            "aufhebung",
+            "aenderung"
+          ]
         },
         "leistungshoehe": {
           "$ref": "#/$defs/geldbetrag",
           "description": "Bewilligter Betrag."
         },
-        "intervall": { "type": "string", "enum": ["monatlich", "jaehrlich", "einmalig"] },
+        "intervall": {
+          "type": "string",
+          "enum": [
+            "monatlich",
+            "jaehrlich",
+            "einmalig"
+          ]
+        },
         "bewilligungszeitraum": {
           "type": "object",
-          "required": ["von", "bis"],
+          "required": [
+            "von",
+            "bis"
+          ],
           "properties": {
-            "von": { "type": "string", "format": "date" },
-            "bis": { "type": "string", "format": "date" }
+            "von": {
+              "type": "string",
+              "format": "date"
+            },
+            "bis": {
+              "type": "string",
+              "format": "date"
+            }
           }
         },
-        "normbezug": { "$ref": "#/$defs/normbezugListe" },
-        "bausteine": { "$ref": "#/$defs/bausteinRefListe" }
+        "normbezug": {
+          "$ref": "#/$defs/normbezugListe"
+        },
+        "bausteine": {
+          "$ref": "#/$defs/bausteinRefListe"
+        }
       }
     },
     "berechnung": {
       "type": "object",
       "description": "Berechnung als benannte Positionen. Im Demonstrator sind alle Werte ein hartkodierter Musterfall; es gibt bewusst keine Berechnungslogik.",
-      "required": ["positionen"],
+      "required": [
+        "positionen"
+      ],
       "properties": {
-        "intro": { "$ref": "#/$defs/bausteinRef" },
+        "intro": {
+          "$ref": "#/$defs/bausteinRef"
+        },
         "positionen": {
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["id", "wert", "typ"],
+            "required": [
+              "id",
+              "wert",
+              "typ"
+            ],
             "properties": {
-              "id": { "type": "string", "description": "Schluessel; Label-Paare (amtlich/alltagssprachlich) liegen in der Baustein-Bibliothek." },
-              "wert": { "type": "string", "description": "Formatierter Wert des Musterfalls." },
-              "typ": { "type": "string", "enum": ["eingang", "grenzwert", "abzug", "zwischenergebnis", "ergebnis"] },
-              "normbezug": { "$ref": "#/$defs/normbezugListe" }
+              "id": {
+                "type": "string",
+                "description": "Schluessel; Label-Paare (amtlich/alltagssprachlich) liegen in der Baustein-Bibliothek."
+              },
+              "wert": {
+                "type": "string",
+                "description": "Formatierter Wert des Musterfalls."
+              },
+              "typ": {
+                "type": "string",
+                "enum": [
+                  "eingang",
+                  "grenzwert",
+                  "abzug",
+                  "zwischenergebnis",
+                  "ergebnis"
+                ]
+              },
+              "normbezug": {
+                "$ref": "#/$defs/normbezugListe"
+              }
             }
           }
         }
@@ -103,77 +230,166 @@
     "begruendung": {
       "type": "object",
       "description": "Begruendung mit Normbezug: geprueft-deterministische Bausteine plus fallindividuelle Freitext-Passagen (original=true, werden nie uebersetzt).",
-      "required": ["bausteine"],
+      "required": [
+        "bausteine"
+      ],
       "properties": {
-        "bausteine": { "$ref": "#/$defs/bausteinRefListe" },
-        "normbezug": { "$ref": "#/$defs/normbezugListe" },
+        "bausteine": {
+          "$ref": "#/$defs/bausteinRefListe"
+        },
+        "normbezug": {
+          "$ref": "#/$defs/normbezugListe"
+        },
         "freitexte": {
           "type": "array",
-          "items": { "$ref": "#/$defs/freitext" }
+          "items": {
+            "$ref": "#/$defs/freitext"
+          }
         }
       }
     },
     "nebenbestimmungen": {
       "type": "array",
       "description": "Auflagen, Mitteilungspflichten, Hinweise – als Baustein-Referenzen.",
-      "items": { "$ref": "#/$defs/bausteinRef" }
+      "items": {
+        "$ref": "#/$defs/bausteinRef"
+      }
     },
     "fristen": {
       "type": "array",
       "description": "Alle Fristen des Bescheids, maschinenlesbar (Kalender, Wallet, Fachverfahren).",
       "items": {
         "type": "object",
-        "required": ["id", "typ", "beschreibung"],
+        "required": [
+          "id",
+          "typ",
+          "beschreibung"
+        ],
         "properties": {
-          "id": { "type": "string" },
-          "typ": { "type": "string", "enum": ["widerspruchsfrist", "mitteilungspflicht", "weiterleistungsantrag", "sonstige"] },
-          "beginn": { "type": "string", "description": "Ereignis oder Datum, ab dem die Frist laeuft." },
-          "dauer": { "type": "string", "description": "Dauer, z. B. P1M (ISO 8601) oder Klartext." },
-          "datum": { "type": "string", "format": "date", "description": "Konkretes Datum, falls bestimmbar." },
-          "beschreibung": { "type": "string" }
+          "id": {
+            "type": "string"
+          },
+          "typ": {
+            "type": "string",
+            "enum": [
+              "widerspruchsfrist",
+              "mitteilungspflicht",
+              "weiterleistungsantrag",
+              "sonstige"
+            ]
+          },
+          "beginn": {
+            "type": "string",
+            "description": "Ereignis oder Datum, ab dem die Frist laeuft."
+          },
+          "dauer": {
+            "type": "string",
+            "description": "Dauer, z. B. P1M (ISO 8601) oder Klartext."
+          },
+          "datum": {
+            "type": "string",
+            "format": "date",
+            "description": "Konkretes Datum, falls bestimmbar."
+          },
+          "beschreibung": {
+            "type": "string"
+          }
         }
       }
     },
     "rechtsbehelf": {
       "type": "object",
       "description": "Rechtsbehelfsbelehrung als Daten: Art, Frist, Stelle, Form.",
-      "required": ["art", "fristMonate", "stelle", "baustein"],
+      "required": [
+        "art",
+        "fristMonate",
+        "stelle",
+        "baustein"
+      ],
       "properties": {
-        "art": { "type": "string", "enum": ["widerspruch", "klage"] },
-        "fristMonate": { "type": "integer", "minimum": 1 },
+        "art": {
+          "type": "string",
+          "enum": [
+            "widerspruch",
+            "klage"
+          ]
+        },
+        "fristMonate": {
+          "type": "integer",
+          "minimum": 1
+        },
         "stelle": {
           "type": "object",
-          "required": ["name", "anschrift"],
+          "required": [
+            "name",
+            "anschrift"
+          ],
           "properties": {
-            "name": { "type": "string" },
-            "anschrift": { "type": "string" }
+            "name": {
+              "type": "string"
+            },
+            "anschrift": {
+              "type": "string"
+            }
           }
         },
         "form": {
           "type": "array",
-          "items": { "type": "string", "enum": ["schriftlich", "zur-niederschrift", "elektronisch"] }
+          "items": {
+            "type": "string",
+            "enum": [
+              "schriftlich",
+              "zur-niederschrift",
+              "elektronisch"
+            ]
+          }
         },
-        "baustein": { "$ref": "#/$defs/bausteinRef" }
+        "baustein": {
+          "$ref": "#/$defs/bausteinRef"
+        }
       }
     },
     "zustellung": {
       "type": "object",
       "description": "Zustellmetadaten: Kanal, Datum, Bekanntgabefiktion.",
-      "required": ["art"],
+      "required": [
+        "art"
+      ],
       "properties": {
-        "art": { "type": "string", "enum": ["einfacher-brief", "postzustellungsurkunde", "elektronisch", "abholung"] },
-        "versanddatum": { "type": "string", "format": "date" },
-        "bekanntgabeFiktion": { "$ref": "#/$defs/bausteinRef" }
+        "art": {
+          "type": "string",
+          "enum": [
+            "einfacher-brief",
+            "postzustellungsurkunde",
+            "elektronisch",
+            "abholung"
+          ]
+        },
+        "versanddatum": {
+          "type": "string",
+          "format": "date"
+        },
+        "bekanntgabeFiktion": {
+          "$ref": "#/$defs/bausteinRef"
+        }
       }
     }
   },
   "$defs": {
     "geldbetrag": {
       "type": "object",
-      "required": ["betrag", "waehrung"],
+      "required": [
+        "betrag",
+        "waehrung"
+      ],
       "properties": {
-        "betrag": { "type": "number" },
-        "waehrung": { "type": "string", "const": "EUR" }
+        "betrag": {
+          "type": "number"
+        },
+        "waehrung": {
+          "type": "string",
+          "const": "EUR"
+        }
       }
     },
     "normbezugListe": {
@@ -181,38 +397,69 @@
       "description": "Rechtsgrundlagen als zitierfaehige Normbezuege.",
       "items": {
         "type": "object",
-        "required": ["norm"],
+        "required": [
+          "norm"
+        ],
         "properties": {
-          "norm": { "type": "string", "examples": ["§ 19 Abs. 1 WoGG"] },
-          "titel": { "type": "string" }
+          "norm": {
+            "type": "string",
+            "examples": [
+              "§ 19 Abs. 1 WoGG"
+            ]
+          },
+          "titel": {
+            "type": "string"
+          }
         }
       }
     },
     "bausteinRef": {
       "type": "object",
       "description": "Referenz auf einen juristisch freigegebenen Textbaustein. Die Sprachfassungen (amtlich/alltagssprachlich) liegen als gepruefte Paare in der Baustein-Bibliothek, nicht im Bescheid-Datensatz.",
-      "required": ["bausteinId"],
+      "required": [
+        "bausteinId"
+      ],
       "properties": {
-        "bausteinId": { "type": "string" },
+        "bausteinId": {
+          "type": "string"
+        },
         "parameter": {
           "type": "object",
-          "additionalProperties": { "type": "string" }
+          "additionalProperties": {
+            "type": "string"
+          }
         }
       }
     },
     "bausteinRefListe": {
       "type": "array",
-      "items": { "$ref": "#/$defs/bausteinRef" }
+      "items": {
+        "$ref": "#/$defs/bausteinRef"
+      }
     },
     "freitext": {
       "type": "object",
       "description": "Fallindividuelle Passage (z. B. Sachverhalt, Ermessensbegruendung). Wird in jedem Rendering woertlich uebernommen und sichtbar als Originaltext markiert – nie uebersetzt (Freitext-Residual-Regel).",
-      "required": ["id", "text", "original"],
+      "required": [
+        "id",
+        "text",
+        "original"
+      ],
       "properties": {
-        "id": { "type": "string" },
-        "text": { "type": "string" },
-        "original": { "type": "boolean", "const": true },
-        "kontext": { "type": "string", "description": "Zuordnung im Dokument, z. B. begruendung." }
+        "id": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "original": {
+          "type": "boolean",
+          "const": true
+        },
+        "kontext": {
+          "type": "string",
+          "description": "Zuordnung im Dokument, z. B. begruendung."
+        }
       }
     }
   }

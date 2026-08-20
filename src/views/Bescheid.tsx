@@ -1,5 +1,6 @@
 import { useMemo, useRef, useState } from "react";
-import { musterfall } from "../data/musterfall";
+import { useFall } from "../data/faelle";
+import { FallSchalter } from "../components/FallSchalter";
 import {
   renderAbschnitte,
   betreff,
@@ -25,9 +26,10 @@ function datumDe(iso: string): string {
 }
 
 function WstfBadge({ modus }: { modus: Sprachmodus }) {
+  const { fall } = useFall();
   const ergebnis = useMemo(
-    () => wienerSachtextformel(alsFliesstext(musterfall, modus)),
-    [modus]
+    () => wienerSachtextformel(alsFliesstext(fall.bescheid, modus)),
+    [fall, modus]
   );
   return (
     <details className="wstf">
@@ -135,8 +137,10 @@ function AbschnittView({ abschnitt, modus }: { abschnitt: Abschnitt; modus: Spra
 }
 
 function BescheidDokument({ modus }: { modus: Sprachmodus }) {
-  const abschnitte = renderAbschnitte(musterfall, modus);
-  const meta = musterfall.meta;
+  const { fall } = useFall();
+  const b = fall.bescheid;
+  const abschnitte = renderAbschnitte(b, modus);
+  const meta = b.meta;
   return (
     <article className="bescheid-dokument kern-card" lang="de">
       <header className="bescheid-kopf">
@@ -151,25 +155,25 @@ function BescheidDokument({ modus }: { modus: Sprachmodus }) {
           Aktenzeichen: {meta.aktenzeichen} · Datum: {datumDe(meta.datum)}
         </p>
         <p className="adressat">
-          {musterfall.adressat.name}
+          {b.adressat.name}
           <br />
-          {musterfall.adressat.anschrift}
+          {b.adressat.anschrift}
         </p>
         <h2 className="betreff kern-heading-medium">
-          {betreff(musterfall, modus)}
+          {betreff(b, modus)}
         </h2>
         {modus === "alltag" && (
-          <p className="anrede">Guten Tag, Frau Beispiel,</p>
+          <p className="anrede">Guten Tag, Frau {b.adressat.name.split(" ").pop()},</p>
         )}
         {modus === "amtlich" && (
-          <p className="anrede">Sehr geehrte Frau Beispiel,</p>
+          <p className="anrede">Sehr geehrte Frau {b.adressat.name.split(" ").pop()},</p>
         )}
       </header>
       {abschnitte.map((a) => (
         <AbschnittView key={a.id} abschnitt={a} modus={modus} />
       ))}
       <p className="gruss">
-        {grussformel(musterfall, modus)
+        {grussformel(b, modus)
           .split("\n")
           .map((zeile, i) => (
             <span key={i}>
@@ -183,6 +187,7 @@ function BescheidDokument({ modus }: { modus: Sprachmodus }) {
 }
 
 function MaschinenformatView() {
+  const { fall } = useFall();
   const [zeige, setZeige] = useState<"datensatz" | "schema">("datensatz");
   return (
     <div>
@@ -217,7 +222,7 @@ function MaschinenformatView() {
         </button>
       </div>
       <pre className="json-ansicht" tabIndex={0} aria-label={zeige === "datensatz" ? "Bescheid als JSON-Datensatz" : "JSON-Schema des Bescheids"}>
-        <code>{JSON.stringify(zeige === "datensatz" ? musterfall : schema, null, 2)}</code>
+        <code>{JSON.stringify(zeige === "datensatz" ? fall.bescheid : schema, null, 2)}</code>
       </pre>
     </div>
   );
@@ -251,6 +256,7 @@ export function Bescheid() {
         Sprachfassungen kommen aus denselben Feldern und juristisch
         freigegebenen Textbaustein-Paaren.
       </p>
+      <FallSchalter />
       <div className="tabs" role="tablist" aria-label="Ansichten des Bescheids">
         {ANSICHTEN.map((a, i) => (
           <button

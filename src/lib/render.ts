@@ -43,7 +43,9 @@ function textAus(ref: BausteinRef, modus: Sprachmodus): string {
 }
 
 export function betreff(b: Bescheid, modus: Sprachmodus): string {
-  // Antragsdatum aus dem Tenor-Baustein wiederverwenden (eine Quelle).
+  if (b.betreff) return textAus(b.betreff, modus);
+  // Rueckfall fuer Datensaetze ohne eigenes Betreff-Feld: Antragsdatum aus dem
+  // Tenor-Baustein wiederverwenden, damit es nur eine Quelle gibt.
   const antragsdatum =
     b.tenor.bausteine.find((r) => r.parameter?.antragsdatum)?.parameter
       ?.antragsdatum ?? "";

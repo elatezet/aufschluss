@@ -69,6 +69,9 @@ export interface Bescheid {
     musterfall: boolean;
   };
   adressat: { name: string; anschrift: string };
+  /** Betreffzeile als Baustein-Referenz. Wie alles Sprachliche liegt der
+   *  Wortlaut in der Baustein-Bibliothek, nicht im Datensatz. */
+  betreff?: BausteinRef;
   tenor: {
     entscheidung: "bewilligung" | "teilbewilligung" | "ablehnung" | "aufhebung" | "aenderung";
     leistungshoehe?: Geldbetrag;
