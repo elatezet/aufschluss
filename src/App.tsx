@@ -76,7 +76,9 @@ export default function App() {
             aufschluss-Demonstrator · Open Source unter EUPL-1.2 · Beitrag zur
             SPRIND/BMDS-Mission „Deutschland, was geht?" (Problemfeld:
             Verwaltung in Alltagssprache) · gebaut mit dem KERN-UX-Designsystem
-            der deutschen Verwaltung (@kern-ux/native)
+            der deutschen Verwaltung (@kern-ux/native), mit zwei Abweichungen:
+            die Schrift ist Inter, die Aktionsfarbe eine Stufe dunkler als
+            KERNs Vorgabe
           </p>
           <p className="fuss-hinweis">
             Alle Musterfälle sind fiktiv. Personen, Aktenzeichen und Beträge

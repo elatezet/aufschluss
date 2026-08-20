@@ -219,7 +219,11 @@ vorbehalten. Um jede Trennlinie steht Luft, mindestens 24px.
 **Die Aktionsfarbe markiert Aktionen.** Links, Knöpfe und die aktive Marke in
 der Navigation, nichts sonst. Sie steht im hellen Schema eine Stufe dunkler als
 KERNs Voreinstellung, `darkblue-800` statt `darkblue-700`, weil 700 als Fläche
-zu laut auftritt. Im dunklen Schema bleibt KERNs `darkblue-300` stehen: dort ist
+zu laut auftritt. Das Kopfband trägt eine eigene Farbe und nicht die
+Aktionsfarbe: `darkblue-950`, der mattste dunkle Blauton der Palette
+(Buntheit 0,147 gegen 0,186 bei 850 und 900), mit `darkblue-025` als Text.
+Beide Werte gelten in hell und dunkel gleich, ein Band, das im Dunkelmodus
+aufhellt, wäre kein Band mehr. Im dunklen Schema bleibt KERNs `darkblue-300` stehen: dort ist
 die Wahl Kontrast und nicht Geschmack. Beide Werte kommen aus der KERN-Palette,
 es entsteht keine eigene Farbe. Der Kopf ist eine neutrale Fläche; eine
 vollflächige Aktionsfarbe dort trägt keine Bedeutung und übertönt, was darunter
@@ -233,6 +237,18 @@ ersetzt. Wo etwas gegenübergestellt oder aufgelistet wird, ist das eine
 Zuordnung mitgeliefert, und Fassungen brauchen keine Einfärbung, weil die
 Spaltenüberschrift sie benennt. Die einzige Ausnahme bleibt die Markierung von
 Originaltext im Bescheid, weil sie rechtlich etwas aussagt.
+
+**Der Fokusring ist Pflicht und gehört genau einmal auf ein Element.** KERN
+zeichnet für seine eigenen Komponenten 4px mit 2px Abstand. Eine zusätzliche
+globale Regel im Projekt ergab dort einen Doppelring. Umgekehrt gilt: für
+Elemente, die keine KERN-Komponenten sind, greift KERNs Reset und nimmt den Ring
+weg, teils mit hoher Spezifität. Gemessen hatte `.tab` deshalb **gar keinen**
+sichtbaren Fokus, weil KERN mit
+`[tabindex]:not([tabindex="-1"]):focus:focus-visible { outline: 0 }` bei 0-4-0
+liegt und die Tabs wegen des Tab-Patterns ein `tabindex` tragen. Deshalb trägt
+das Projekt einen Ring nur für seine eigenen Bedienelemente, in einer Liste, und
+für die Tabs mit erhöhter Spezifität. Wer hier ein Element ergänzt, prüft mit
+der Tabulatortaste, ob es einen Ring hat, und misst nicht am Screenshot.
 
 **Dauerinformation gehört hinter ein (i).** Lesbarkeitswert und Hinweis zum
 Stand der Übersetzung stehen als leise Zeile mit Aufklapper, nicht als Kasten.

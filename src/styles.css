@@ -65,8 +65,25 @@ body {
   padding: 0 var(--kern-metric-space-default);
 }
 
-/* Fokus: KERN-Fokusfarbe, ueberall gleich */
-:focus-visible {
+/* Fokusring nur fuer die projekteigenen Bedienelemente. KERN zeichnet fuer
+   seine Komponenten selbst einen Ring (4px, 2px Abstand); eine zusaetzliche
+   globale Regel hier ergab dort einen Doppelring. Umgekehrt setzt KERNs Reset
+   fuer fremde Elemente teils `outline: none`: gemessen hatte .tab danach gar
+   keinen Ring mehr und die uebrigen nur den Browser-Standard. Deshalb genau
+   diese Liste, nicht mehr und nicht weniger. */
+/* Die Tabs brauchen eine hoehere Spezifitaet: KERN entfernt den Ring per
+   `[tabindex]:not([tabindex="-1"]):focus:focus-visible { outline: 0 }` mit
+   0-4-0, und die Tabs tragen wegen des Tab-Patterns ein tabindex. Gemessen
+   hatten sie sonst gar keinen sichtbaren Fokus. */
+.tabs .tab[tabindex]:not([tabindex="-1"]):focus-visible,
+.thema-schalter:focus-visible,
+.app-marke-link:focus-visible,
+.auskunft-frage:focus-visible,
+.hauptnav a:focus-visible,
+.einstieg:focus-visible,
+.skip-link:focus-visible,
+.wstf > summary:focus-visible,
+.sprach-hinweis > summary:focus-visible {
   outline: var(--kern-metric-border-width-default) solid
     var(--kern-color-action-focus-default);
   outline-offset: var(--kern-metric-space-2x-small);
@@ -95,12 +112,15 @@ body {
   white-space: nowrap;
 }
 
-/* Kopf: neutrale Flaeche. Eine vollflaechige Aktionsfarbe im Kopf traegt
-   keine Bedeutung und uebertoent alles darunter; die Aktionsfarbe bleibt fuer
-   Links, Knoepfe und die aktive Marke in der Navigation. */
+/* Kopfband: dunkel, aber mit dem mattsten Blau der KERN-Palette. darkblue-950
+   hat die geringste Buntheit aller dunklen Blaustufen (Chroma 0,147 gegen
+   0,186 bei 850 und 900). Die Aktionsfarbe bleibt aussen vor, sie markiert
+   Aktionen und nicht Flaechen; deshalb stehen hier Palettenwerte, die in
+   beiden Farbschemata gleich bleiben. Ein Band, das im Dunkelmodus aufhellt,
+   waere kein Band mehr. */
 .app-header {
-  background: var(--kern-color-layout-background-default);
-  color: var(--kern-color-layout-text-default);
+  background: var(--kern-color-darkblue-950);
+  color: var(--kern-color-darkblue-025);
   padding: var(--kern-metric-space-large) 0;
 }
 
@@ -115,7 +135,7 @@ body {
 .app-untertitel {
   margin: 0;
   font-size: var(--kern-font-size-16);
-  color: var(--kern-color-layout-text-muted);
+  color: var(--kern-color-darkblue-150);
 }
 
 /* Selektor mit Element UND Klasse: main traegt selbst .inhalt-breite, und
@@ -475,8 +495,7 @@ code {
   padding: 0;
   background: none;
   color: inherit;
-  border: var(--kern-metric-border-width-light) solid
-    var(--kern-color-layout-border);
+  border: var(--kern-metric-border-width-light) solid currentColor;
   border-radius: var(--kern-metric-border-radius-default);
   cursor: pointer;
 }
@@ -486,7 +505,7 @@ code {
 }
 
 .thema-schalter:hover {
-  background: var(--kern-color-layout-background-level-1);
+  background: var(--kern-color-darkblue-850);
 }
 
 .hauptnav ul {
