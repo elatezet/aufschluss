@@ -75,8 +75,25 @@ body {
 }
 
 main {
-  padding: var(--kern-metric-space-large) var(--kern-metric-space-default)
+  /* Oben mehr Luft als seitlich: die Navigation sitzt direkt darueber und die
+     KERN-Headings bringen nur wenige Pixel eigenes Baseline-Padding mit. */
+  padding: var(--kern-metric-space-2x-large) var(--kern-metric-space-default)
     var(--kern-metric-space-3x-large);
+}
+
+/* Erste Ueberschrift einer Ansicht: kein zusaetzlicher Abstand nach oben,
+   der Rhythmus kommt aus dem main-Padding. */
+main > h1:first-child,
+main > .zielbild-marke:first-child {
+  margin-top: 0;
+}
+
+main > h1 {
+  margin-bottom: var(--kern-metric-space-small);
+}
+
+.zielbild-marke + h1 {
+  margin-top: var(--kern-metric-space-small);
 }
 
 .einleitung {
