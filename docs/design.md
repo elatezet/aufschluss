@@ -8,9 +8,12 @@ die Regel und dann die Fallen.
 
 Das Designsystem ist **KERN-UX**, das Designsystem der deutschen Verwaltung
 (`@kern-ux/native`, EUPL-1.2, ab 01.01.2027 Produkt des IT-Planungsrats). Es ist
-lokal gebundelt; zur Laufzeit lädt die Anwendung keine externe Ressource. Auch
-die Schriften Fira Sans und Fira Mono kommen aus dem Paket, nicht von einem
-Font-Dienst.
+lokal gebundelt; zur Laufzeit lädt die Anwendung keine externe Ressource.
+
+**Eine Abweichung ist bewusst gesetzt: die Schrift.** KERN legt Fira Sans fest,
+diese Anwendung nutzt Manrope. Begründung und Bedingungen stehen unter Schrift.
+Alles andere, also Farben, Abstände, Komponenten und Zustände, kommt unverändert
+aus KERN.
 
 Daraus folgt für `src/styles.css`:
 
@@ -60,14 +63,23 @@ sind beide gleich spezifisch und die Reihenfolge im Stylesheet entscheidet. Auf
 
 ## Farbschema
 
-Drei Zustände, umschaltbar in der Leiste unter dem Kopf
-(`src/components/Thema.tsx`):
+Ein Icon-Knopf rechts im Kopf, neben dem Untertitel
+(`src/components/Thema.tsx`). Voreinstellung ist das System; solange sie gilt,
+folgt die Anzeige einer Änderung am Betriebssystem. Der Knopf wechselt zwischen
+hell und dunkel und zeigt das Ziel des Klicks, nicht den Zustand; die
+Beschriftung sagt dasselbe.
 
 | Zustand | Mechanik |
 |---|---|
-| System | kein Attribut, KERN folgt `prefers-color-scheme` |
+| System (Voreinstellung) | kein Attribut, KERN folgt `prefers-color-scheme` |
 | Hell | `document.body.dataset.kernTheme = "light"` |
 | Dunkel | `document.body.dataset.kernTheme = "dark"` |
+
+Die Icons kommen aus KERN (`kern-icon--light-mode`, `kern-icon--dark-mode`), als
+CSS-Maske mit Data-URI, also ohne externe Ressource. Der Knopf selbst ist kein
+`kern-btn`: die Variante `secondary` zeichnet Rand und Text in der Aktionsfarbe
+und wäre auf der Kopffarbe unsichtbar. Er erbt die Farbe des Kopfes und setzt
+keine eigene.
 
 Die Wahl liegt in `localStorage` unter `aufschluss-farbschema` und wird in
 `main.tsx` vor dem ersten Rendern angewandt, damit die Seite nicht erst im
@@ -77,6 +89,38 @@ Beide Schemata tragen dieselben Token-Namen. Deshalb funktioniert auch das
 Architekturbild im Dunkelmodus: sein SVG setzt keine Farbe hart, sondern nutzt
 `var(--kern-color-*)` für Fläche, Linie, Text und Marke. **Wer Grafik ergänzt,
 hält sich daran** – ein hart gesetztes `#fff` fällt im Dunkelmodus aus.
+
+## Schrift
+
+Verwendet wird **Manrope** von Mikhail Sharanda unter der **SIL Open Font
+License 1.1**. Die Dateien liegen unter `src/fonts/manrope/`, der Lizenztext
+daneben als `OFL.txt`. Eine variable Datei je Subset, Gewichtsachse 200 bis 800,
+zusammen rund 75 KB; der Browser lädt nur die Subsets, die der Text braucht.
+Abgedeckt sind Latin, Latin Extended, Kyrillisch, Griechisch und Vietnamesisch.
+Arabisch fehlt und bräuchte eine eigene Familie.
+
+Der Wechsel sitzt an der einen Fuge, die KERN dafür vorsieht: das Token
+`--kern-typography-font-family-default` ist bei KERN selbst nur ein Alias auf die
+konkrete Familie, und alle Komponenten hängen daran. Im Projekt-Layer wird es
+einmal umgelegt, das genügt. Monospace bleibt unberührt, Manrope hat keine
+Monospace-Variante.
+
+**Was dabei zu wissen ist:** KERN begründet die Wahl von Fira Sans mit
+Lesbarkeit und Zeichenabdeckung; die Typografie-Seite von KERN äußert sich nicht
+dazu, ob eine abweichende Schrift zulässig ist. Wer im Antrag oder im Fußtext
+KERN-Konformität behauptet, sollte die Abweichung erwähnen, statt sie stehen zu
+lassen. Zurückgedreht ist sie mit einer Zeile.
+
+**Nicht verwendbar wäre General Sans von Fontshare**, obwohl dort ebenfalls als
+kostenlos geführt: die ITF Free Font License verbietet die Weitergabe der
+Schriftdateien ausdrücklich auch über ein Repository und über öffentlich
+erreichbare Server. Für ein klonbares EUPL-Repo ist das ausgeschlossen. Bei
+Schriften entscheidet nicht der Preis, sondern das Recht zur Weitergabe.
+
+Geprüft wurde vor dem Wechsel: Tabellenziffern. Die Anwendung setzt in Tabellen,
+Fristen und Kennzahlen auf `font-variant-numeric: tabular-nums`. Bei Manrope
+gleicht das die Ziffernbreiten auf denselben Wert aus, gemessen im Browser, wie
+zuvor bei Fira Sans.
 
 ## Typografie
 
@@ -97,8 +141,9 @@ hält sich daran** – ein hart gesetztes `#fff` fällt im Dunkelmodus aus.
 
 ## Marke und Favicon
 
-Die Wortmarke ist der Schriftzug „aufschluss" in Fira Sans, Gewicht 600, weiss
-auf `--kern-color-action-default`. Das Favicon nimmt daraus die Glyphe `a`.
+Die Wortmarke ist der Schriftzug „aufschluss" in Manrope, Gewicht 600, weiss
+auf `--kern-color-action-default`. Das Favicon nimmt daraus die Glyphe `a`. Wird
+die Schrift gewechselt, wird das Favicon neu erzeugt.
 
 Es liegt als **gerasterte PNG** in `public/` (32, 180, 192 und 512 Pixel), nicht
 als SVG. Grund: ein SVG-Favicon kann keine Schrift mitbringen und fiele je

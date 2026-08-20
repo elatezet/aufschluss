@@ -10,6 +10,12 @@
    Leseempfehlung von 45 bis 80; 32rem ergeben rund 68. */
 :root {
   --mass-text: var(--kern-512);
+
+  /* Schriftwechsel an der einen Fuge, die KERN dafuer vorsieht: das
+     Default-Token ist bei KERN selbst nur ein Alias auf die konkrete Familie.
+     Alle Komponenten haengen daran, deshalb genuegt diese Zeile.
+     Monospace bleibt unberuehrt, Manrope hat keine Monospace-Variante. */
+  --kern-typography-font-family-default: "Manrope", sans-serif;
 }
 
 html {
