@@ -104,14 +104,26 @@ function Stellensicht() {
   const treffer = useMemo(() => abdeckung(gefordert), [gefordert]);
   const anteil = Math.round((treffer / BESTAND_GESAMT) * 1000) / 10;
 
+  // Statt einer pauschalen Warnung der belegbare Befund: welche einzelne
+  // Anforderung kostet die meisten Betriebe. Genau das ist der Hebel, den eine
+  // Vergabestelle vor der Veroeffentlichung drehen kann.
+  const hebel = useMemo(() => {
+    let beste: { id: NachweisId; gewinn: number } | null = null;
+    for (const id of gefordert) {
+      const ohne = new Set(gefordert);
+      ohne.delete(id);
+      const gewinn = abdeckung(ohne) - treffer;
+      if (gewinn > 0 && (!beste || gewinn > beste.gewinn)) beste = { id, gewinn };
+    }
+    return beste;
+  }, [gefordert, treffer]);
+
   const umschalten = (id: NachweisId) => {
     const neu = new Set(gefordert);
     if (neu.has(id)) neu.delete(id);
     else neu.add(id);
     setGefordert(neu);
   };
-
-  const warnung = treffer < 30;
 
   return (
     <>
@@ -138,7 +150,7 @@ function Stellensicht() {
 
       <div className="abdeckung" aria-live="polite">
         <p className="abdeckung-zahl">
-          {treffer.toLocaleString("de-DE")}
+          <span>{treffer.toLocaleString("de-DE")}</span>{" "}
           <span className="abdeckung-von">
             von {BESTAND_GESAMT.toLocaleString("de-DE")} Betrieben
           </span>
@@ -152,12 +164,14 @@ function Stellensicht() {
         <p className="abdeckung-anteil">
           {anteil.toLocaleString("de-DE")} Prozent des Bestands erfüllen diese
           Kombination.
-          {warnung && (
-            <strong className="abdeckung-warnung">
+          {hebel && (
+            <>
               {" "}
-              So wenige Betriebe führen erfahrungsgemäß zu einem oder keinem
-              Angebot.
-            </strong>
+              <strong className="abdeckung-hebel">
+                Größter Einzeleffekt: ohne „{label(hebel.id)}" kämen{" "}
+                {hebel.gewinn.toLocaleString("de-DE")} Betriebe hinzu.
+              </strong>
+            </>
           )}
         </p>
       </div>
@@ -188,7 +202,7 @@ export function Vergabe() {
 
   return (
     <>
-      <p className="zielbild-marke">Zielbild, nicht gebaut</p>
+      <p className="zielbild-marke">Zielbild, lauffähig auf fiktiven Daten</p>
       <h1 className="kern-heading-large">
         Dieselbe Engine für Eignungsnachweise in der Vergabe
       </h1>

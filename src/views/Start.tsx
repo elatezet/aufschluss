@@ -31,7 +31,7 @@ const EINSTIEGE: Einstieg[] = [
     route: "vergabe",
     titel: "Derselbe Ansatz in der Vergabe",
     stand: "zielbild",
-    text: "Eignung als Datensatz statt als Dokumentenmappe: Lückenliste je Ausschreibung und eine aggregierte Marktabdeckungs-Abfrage für Vergabestellen.",
+    text: "Eignung als Datensatz statt als Dokumentenmappe: Lückenliste je Ausschreibung und eine aggregierte Marktabdeckungs-Abfrage. Lauffähig, aber auf einem fiktiven Bestand statt auf echten Vergabedaten.",
   },
 ];
 

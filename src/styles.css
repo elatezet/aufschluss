@@ -13,7 +13,11 @@ body {
   font-family: var(--kern-typography-font-family-default);
   color: var(--kern-color-layout-text-default);
   background: var(--kern-color-layout-background-default);
-  line-height: var(--kern-typography-line-height-medium-adaptive, 1.6);
+  /* KERN paart Lauftext als font-size-small-static mit
+     line-height-medium-static (16 auf 24). Die adaptive Variante ist 2rem
+     und ergibt bei 16px eine Zeilenhoehe von 2,0. */
+  font-size: var(--kern-typography-font-size-small-static);
+  line-height: var(--kern-typography-line-height-medium-static);
 }
 
 .inhalt-breite {
@@ -816,8 +820,8 @@ code {
   max-width: var(--kern-736);
 }
 
-.abdeckung-warnung {
-  color: var(--kern-color-feedback-warning);
+.abdeckung-hebel {
+  color: var(--kern-color-layout-text-default);
 }
 
 .rote-linie {
