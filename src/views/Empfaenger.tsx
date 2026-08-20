@@ -1,0 +1,228 @@
+import { useMemo } from "react";
+import { musterfall } from "../data/musterfall";
+
+// Was der Datensatz fuer den Empfaenger moeglich macht: Fristen als Termine
+// statt als Nebensatz in der Rechtsbehelfsbelehrung. Alle Werte werden aus
+// denselben Schema-Feldern gerechnet, die auch die Textfassungen speisen.
+
+function ausIso(iso: string): Date {
+  const [j, m, t] = iso.split("-").map(Number);
+  return new Date(Date.UTC(j, m - 1, t));
+}
+
+function alsIso(d: Date): string {
+  return d.toISOString().slice(0, 10);
+}
+
+function plusTage(iso: string, tage: number): string {
+  const d = ausIso(iso);
+  d.setUTCDate(d.getUTCDate() + tage);
+  return alsIso(d);
+}
+
+function plusMonate(iso: string, monate: number): string {
+  const d = ausIso(iso);
+  const tag = d.getUTCDate();
+  d.setUTCMonth(d.getUTCMonth() + monate);
+  // Monatsende abfangen: 31.01. plus einen Monat ist der 28./29.02.
+  if (d.getUTCDate() < tag) d.setUTCDate(0);
+  return alsIso(d);
+}
+
+function datumDe(iso: string): string {
+  const [j, m, t] = iso.split("-");
+  return `${t}.${m}.${j}`;
+}
+
+function tageBis(iso: string): number {
+  const heute = new Date();
+  const h = Date.UTC(heute.getFullYear(), heute.getMonth(), heute.getDate());
+  return Math.round((ausIso(iso).getTime() - h) / 86400000);
+}
+
+type Termin = {
+  id: string;
+  titel: string;
+  datum?: string;
+  laufend?: boolean;
+  was: string;
+  grundlage: string;
+};
+
+function termine(): Termin[] {
+  const b = musterfall;
+  const versand = b.zustellung.versanddatum ?? b.meta.datum;
+  // Bekanntgabefiktion beim einfachen Brief: drei Tage nach Aufgabe zur Post.
+  const bekanntgabe = plusTage(versand, 3);
+  const widerspruchBis = plusMonate(bekanntgabe, b.rechtsbehelf.fristMonate);
+
+  const liste: Termin[] = [
+    {
+      id: "widerspruch",
+      titel: "Letzter Tag für einen Widerspruch",
+      datum: widerspruchBis,
+      was: `Widerspruch bei der ${b.rechtsbehelf.stelle.name}, schriftlich oder zur Niederschrift.`,
+      grundlage: `Bekanntgabe am ${datumDe(bekanntgabe)} plus ${b.rechtsbehelf.fristMonate} Monat`,
+    },
+  ];
+
+  for (const f of b.fristen) {
+    if (f.typ === "widerspruchsfrist") continue;
+    if (f.datum) {
+      liste.push({
+        id: f.id,
+        titel:
+          f.typ === "weiterleistungsantrag"
+            ? "Weiterleistungsantrag stellen"
+            : f.beschreibung,
+        datum: f.datum,
+        was: f.beschreibung,
+        grundlage: "Feld fristen im Datensatz",
+      });
+    } else {
+      liste.push({
+        id: f.id,
+        titel: "Laufende Mitteilungspflicht",
+        laufend: true,
+        was: f.beschreibung,
+        grundlage: f.beginn ?? "laufend",
+      });
+    }
+  }
+  return liste;
+}
+
+function icsEscape(s: string): string {
+  return s.replace(/[\\;,]/g, (m) => `\\${m}`).replace(/\n/g, "\\n");
+}
+
+function baueIcs(liste: Termin[]): string {
+  const stempel =
+    new Date().toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+  const zeilen = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//aufschluss//Demonstrator//DE",
+    "CALSCALE:GREGORIAN",
+  ];
+  for (const t of liste) {
+    if (!t.datum) continue;
+    zeilen.push(
+      "BEGIN:VEVENT",
+      `UID:${t.id}-${musterfall.meta.aktenzeichen}@aufschluss.example`,
+      `DTSTAMP:${stempel}`,
+      `DTSTART;VALUE=DATE:${t.datum.replace(/-/g, "")}`,
+      `DTEND;VALUE=DATE:${plusTage(t.datum, 1).replace(/-/g, "")}`,
+      `SUMMARY:${icsEscape(t.titel)}`,
+      `DESCRIPTION:${icsEscape(
+        `${t.was}\nAktenzeichen ${musterfall.meta.aktenzeichen}, ${musterfall.meta.behoerde.name}. Fiktiver Musterfall aus dem aufschluss-Demonstrator.`
+      )}`,
+      "END:VEVENT"
+    );
+  }
+  zeilen.push("END:VCALENDAR");
+  return zeilen.join("\r\n");
+}
+
+export function Empfaenger() {
+  const liste = useMemo(termine, []);
+  const ics = useMemo(() => baueIcs(liste), [liste]);
+  const icsUrl = useMemo(
+    () => `data:text/calendar;charset=utf-8,${encodeURIComponent(ics)}`,
+    [ics]
+  );
+  const t = musterfall.tenor;
+
+  return (
+    <>
+      <h1 className="kern-heading-large">
+        Was beim Empfänger ankommt, wenn der Bescheid ein Datensatz ist
+      </h1>
+      <p className="einleitung">
+        Heute stehen Fristen als Nebensatz in der Rechtsbehelfsbelehrung. Liegen
+        sie als Felder vor, wird daraus eine Liste mit Terminen und
+        Restlaufzeiten, und der Kalender-Export ist eine Zeile Code. Alles auf
+        dieser Seite ist aus denselben Feldern gerechnet, die auch den Volltext
+        erzeugen.
+      </p>
+
+      <h2 className="kern-heading-medium abschnitt-titel">Die Entscheidung</h2>
+      <dl className="fakten">
+        <div>
+          <dt>Ergebnis</dt>
+          <dd>
+            {t.entscheidung === "bewilligung" ? "Bewilligt" : t.entscheidung}
+          </dd>
+        </div>
+        {t.leistungshoehe && (
+          <div>
+            <dt>Betrag</dt>
+            <dd>
+              {t.leistungshoehe.betrag.toLocaleString("de-DE", {
+                style: "currency",
+                currency: t.leistungshoehe.waehrung,
+              })}
+              {t.intervall ? ` ${t.intervall}` : ""}
+            </dd>
+          </div>
+        )}
+        {t.bewilligungszeitraum && (
+          <div>
+            <dt>Zeitraum</dt>
+            <dd>
+              {datumDe(t.bewilligungszeitraum.von)} bis{" "}
+              {datumDe(t.bewilligungszeitraum.bis)}
+            </dd>
+          </div>
+        )}
+      </dl>
+
+      <h2 className="kern-heading-medium abschnitt-titel">Ihre Termine</h2>
+      <ul className="termine">
+        {liste.map((termin) => {
+          const rest = termin.datum ? tageBis(termin.datum) : null;
+          return (
+            <li key={termin.id} className="termin">
+              <p className="termin-titel">{termin.titel}</p>
+              <p className="termin-datum">
+                {termin.laufend ? (
+                  <span>ohne festes Datum</span>
+                ) : (
+                  <>
+                    <strong>{datumDe(termin.datum!)}</strong>
+                    {rest !== null && (
+                      <span className="termin-rest">
+                        {rest > 0
+                          ? `noch ${rest} Tage`
+                          : rest === 0
+                            ? "heute"
+                            : "abgelaufen"}
+                      </span>
+                    )}
+                  </>
+                )}
+              </p>
+              <p className="termin-was">{termin.was}</p>
+              <p className="termin-grundlage">Berechnet aus: {termin.grundlage}</p>
+            </li>
+          );
+        })}
+      </ul>
+
+      <p className="aktion">
+        <a
+          className="kern-btn kern-btn--primary"
+          href={icsUrl}
+          download={`fristen-${musterfall.meta.aktenzeichen}.ics`}
+        >
+          <span className="kern-label">Termine als Kalenderdatei laden</span>
+        </a>
+      </p>
+      <p className="aktion-hinweis">
+        Die Datei entsteht im Browser aus dem Datensatz, ohne Server. Genau
+        dieser Schritt ist heute unmöglich, weil der Bescheid als Fließtext
+        ankommt.
+      </p>
+    </>
+  );
+}
