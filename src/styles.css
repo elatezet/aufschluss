@@ -885,3 +885,14 @@ code {
   color: var(--kern-color-layout-text-muted);
   max-width: var(--kern-736);
 }
+
+/* Hinweis zum Status der Uebersetzung */
+.sprach-hinweis {
+  margin: 0 0 var(--kern-metric-space-default);
+  padding: var(--kern-metric-space-small) var(--kern-metric-space-default);
+  border-left: var(--kern-4) solid var(--kern-color-layout-border);
+  background: var(--kern-color-layout-background-level-1);
+  font-size: var(--kern-font-size-14);
+  color: var(--kern-color-layout-text-muted);
+  max-width: var(--kern-736);
+}

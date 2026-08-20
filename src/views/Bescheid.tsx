@@ -12,13 +12,25 @@ import {
 import { wienerSachtextformel } from "../lib/wstf";
 import schema from "../../bescheid.schema.json";
 
-type AnsichtId = "volltext" | "alltagssprache" | "maschinenformat";
+type AnsichtId =
+  | "volltext"
+  | "alltagssprache"
+  | "englisch"
+  | "maschinenformat";
 
 const ANSICHTEN: { id: AnsichtId; label: string }[] = [
   { id: "volltext", label: "Rechtssicherer Volltext" },
   { id: "alltagssprache", label: "Alltagssprache" },
+  { id: "englisch", label: "English" },
   { id: "maschinenformat", label: "Maschinenformat (JSON)" },
 ];
+
+function anrede(modus: Sprachmodus, name: string): string {
+  const nachname = name.split(" ").pop() ?? "";
+  if (modus === "en") return `Dear Ms ${nachname},`;
+  if (modus === "alltag") return `Guten Tag, Frau ${nachname},`;
+  return `Sehr geehrte Frau ${nachname},`;
+}
 
 function datumDe(iso: string): string {
   const [j, m, t] = iso.split("-");
@@ -76,7 +88,11 @@ function AbschnittView({ abschnitt, modus }: { abschnitt: Abschnitt; modus: Spra
             return <p key={i}>{block.text}</p>;
           case "original":
             return (
-              <OriginaltextBlock key={block.id} text={block.text} markiert={modus === "alltag"} />
+              <OriginaltextBlock
+                key={block.id}
+                text={block.text}
+                markiert={modus !== "amtlich"}
+              />
             );
           case "normliste":
             return (
@@ -162,12 +178,7 @@ function BescheidDokument({ modus }: { modus: Sprachmodus }) {
         <h2 className="betreff kern-heading-medium">
           {betreff(b, modus)}
         </h2>
-        {modus === "alltag" && (
-          <p className="anrede">Guten Tag, Frau {b.adressat.name.split(" ").pop()},</p>
-        )}
-        {modus === "amtlich" && (
-          <p className="anrede">Sehr geehrte Frau {b.adressat.name.split(" ").pop()},</p>
-        )}
+        <p className="anrede">{anrede(modus, b.adressat.name)}</p>
       </header>
       {abschnitte.map((a) => (
         <AbschnittView key={a.id} abschnitt={a} modus={modus} />
@@ -305,6 +316,25 @@ export function Bescheid() {
               </p>
               <WstfBadge modus="alltag" />
               <BescheidDokument modus="alltag" />
+            </>
+          )}
+          {a.id === "englisch" && (
+            <>
+              <p className="ansicht-intro">
+                Dieselben Felder auf Englisch. Eine Übersetzung ist in diesem
+                Modell keine Nachbearbeitung des fertigen Bescheids, sondern
+                eine weitere Spalte im geprüften Baustein: einmal freigegeben,
+                danach deterministisch ausgespielt. Zur Laufzeit läuft auch hier
+                kein Sprachmodell.
+              </p>
+              <p className="sprach-hinweis">
+                Beispielübersetzung ohne juristische Freigabe. Die Freigabe je
+                Baustein und die Zielsprachen Türkisch, Ukrainisch, Arabisch,
+                Russisch und Polnisch gehören in die Förderphase. Fallindividuelle
+                Passagen bleiben deutsch und sind als Originaltext markiert, sie
+                werden nie übersetzt.
+              </p>
+              <BescheidDokument modus="en" />
             </>
           )}
           {a.id === "maschinenformat" && <MaschinenformatView />}

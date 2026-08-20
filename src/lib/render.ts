@@ -13,7 +13,7 @@
 import type { Bescheid, BausteinRef } from "../types";
 import { bausteinIndex, positionsLabels, abschnittsTitel } from "../data/bausteine";
 
-export type Sprachmodus = "amtlich" | "alltag";
+export type Sprachmodus = "amtlich" | "alltag" | "en";
 
 export type Block =
   | { kind: "absatz"; text: string }
