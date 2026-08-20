@@ -64,9 +64,11 @@ body {
 }
 
 .app-marke {
+  display: inline-block;
   margin: 0;
   font-size: var(--kern-font-size-24);
   font-weight: var(--kern-typography-font-weight-heading-default);
+  line-height: 1.2;
 }
 
 .app-untertitel {
@@ -319,7 +321,10 @@ code {
 
 .app-header-inhalt {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
+  justify-content: space-between;
+  gap: var(--kern-metric-space-small) var(--kern-metric-space-large);
 }
 
 .app-marke-link {

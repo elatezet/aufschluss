@@ -31,9 +31,9 @@ export default function App() {
               gehe("start");
             }}
           >
-            <p className="app-marke">aufschluss</p>
-            <p className="app-untertitel">Bescheide als offener Datensatz</p>
+            <span className="app-marke">aufschluss</span>
           </a>
+          <p className="app-untertitel">Bescheide als offener Datensatz</p>
         </div>
       </header>
 

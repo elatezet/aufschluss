@@ -39,14 +39,15 @@ export function Start({ gehe }: { gehe: (r: RouteId) => void }) {
   return (
     <>
       <h1 className="kern-heading-large">
-        Bescheide entstehen als Text. Wir machen sie zum Datensatz.
+        Jede Fassung des Bescheids entsteht aus einem geprüften Datensatz
       </h1>
       <p className="einleitung">
         Tenor, Begründung mit Normbezug, Berechnung, Fristen und Rechtsbehelf
         werden Felder in einem offenen Schema. Aus dieser einen Quelle erzeugt
-        ein Renderer alle Fassungen: die rechtsverbindliche, die verständliche
-        und die maschinenlesbare. Die juristische Prüfung wandert vom einzelnen
-        Bescheid auf den Textbaustein.
+        ein Renderer den rechtsverbindlichen Volltext, eine Fassung in
+        Alltagssprache und ein Maschinenformat für Kalender und Fachverfahren.
+        Die juristische Prüfung wandert vom einzelnen Bescheid auf den
+        Textbaustein.
       </p>
 
       <h2 className="kern-heading-medium abschnitt-titel">Die Architektur</h2>

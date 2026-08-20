@@ -140,10 +140,10 @@ export function Verwaltung() {
         Was die Sachbearbeitung sieht
       </h1>
       <p className="einleitung">
-        Die Entlastung wirkt in beide Richtungen. Dieselbe geprüfte Struktur,
-        die den Bescheid erzeugt, trägt zwei Ansichten für die Verwaltung: die
-        Vorschau vor dem Versand und die Auskunft im Gespräch. Das Fachverfahren
-        bleibt, wie es ist.
+        Die Entlastung wirkt in beide Richtungen. Aus derselben geprüften
+        Struktur, die den Bescheid erzeugt, entstehen zwei Ansichten für die
+        Verwaltung: die Vorschau vor dem Versand und die Auskunft im Gespräch.
+        Das Fachverfahren bleibt, wie es ist.
       </p>
       <FallSchalter />
       <div className="tabs" role="tablist" aria-label="Ansichten der Sachbearbeitung">

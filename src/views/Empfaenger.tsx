@@ -171,7 +171,7 @@ export function Empfaenger() {
       <p className="einleitung">
         Heute stehen Fristen als Nebensatz in der Rechtsbehelfsbelehrung. Liegen
         sie als Felder vor, wird daraus eine Liste mit Terminen und
-        Restlaufzeiten, und der Kalender-Export ist eine Zeile Code. Alles auf
+        Restlaufzeiten, die sich in den Kalender übernehmen lässt. Alles auf
         dieser Seite ist aus denselben Feldern gerechnet, die auch den Volltext
         erzeugen.
       </p>
