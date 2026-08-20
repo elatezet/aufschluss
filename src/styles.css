@@ -397,25 +397,45 @@ code {
   text-decoration: underline;
 }
 
-.leiste {
+.hauptnav {
   background: var(--kern-color-layout-background-level-1);
   border-bottom: var(--kern-metric-border-width-light) solid
     var(--kern-color-layout-border);
 }
 
-.leiste-inhalt {
+/* Untertitel und Farbschema-Umschalter sitzen zusammen rechts im Kopf. */
+.app-kopf-rechts {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--kern-metric-space-x-small) var(--kern-metric-space-large);
+  gap: var(--kern-metric-space-default);
 }
 
-.thema {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--kern-metric-space-2x-small);
-  padding: var(--kern-metric-space-2x-small) 0;
+/* KERN hat keinen Knopf fuer eine eingefaerbte Flaeche: kern-btn--secondary
+   zeichnet Rand und Text in der Aktionsfarbe und wird auf dem Kopf unsichtbar.
+   Deshalb hier ein eigener Knopf, der die Farbe des Kopfes erbt und keine
+   eigene setzt. Das Icon kommt aus KERN (CSS-Maske, Data-URI, nichts extern)
+   und wird ueber background-color eingefaerbt. */
+.thema-schalter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--kern-metric-dimension-large);
+  height: var(--kern-metric-dimension-large);
+  padding: 0;
+  background: none;
+  color: inherit;
+  border: var(--kern-metric-border-width-light) solid currentColor;
+  border-radius: var(--kern-metric-border-radius-default);
+  cursor: pointer;
+}
+
+.thema-schalter .kern-icon {
+  background-color: currentColor;
+}
+
+.thema-schalter:hover {
+  background: var(--kern-color-action-on-default);
+  color: var(--kern-color-action-default);
 }
 
 .hauptnav ul {

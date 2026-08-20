@@ -34,35 +34,33 @@ export default function App() {
           >
             <span className="app-marke">aufschluss</span>
           </a>
-          <p className="app-untertitel">Bescheide als offener Datensatz</p>
+          <div className="app-kopf-rechts">
+            <p className="app-untertitel">Bescheide als offener Datensatz</p>
+            <ThemaSchalter />
+          </div>
         </div>
       </header>
 
-      {/* Die Leiste traegt Flaeche und Trennlinie. Der Farbschema-Umschalter
-          steht neben <nav> und nicht darin: er ist keine Navigation. */}
-      <div className="leiste">
-        <div className="inhalt-breite leiste-inhalt">
-          <nav className="hauptnav" aria-label="Ansichten">
-            <ul>
-              {NAV.map((n) => (
-                <li key={n.id}>
-                  <a
-                    href={`#/${n.id}`}
-                    aria-current={route === n.id ? "page" : undefined}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      gehe(n.id);
-                    }}
-                  >
-                    {n.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <ThemaSchalter />
+      <nav className="hauptnav" aria-label="Ansichten">
+        <div className="inhalt-breite">
+          <ul>
+            {NAV.map((n) => (
+              <li key={n.id}>
+                <a
+                  href={`#/${n.id}`}
+                  aria-current={route === n.id ? "page" : undefined}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    gehe(n.id);
+                  }}
+                >
+                  {n.label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
-      </div>
+      </nav>
 
       <main id="hauptinhalt" className="inhalt-breite">
         {route === "start" && <Start gehe={gehe} />}

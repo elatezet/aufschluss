@@ -10,21 +10,25 @@ import { useEffect, useState } from "react";
 // Media-Query. Auf <html> haetten beide dieselbe Spezifitaet und die
 // Reihenfolge im Stylesheet wuerde entscheiden. Auf <body> gewinnt die
 // eigene Deklaration verlaesslich gegen den geerbten Wert.
+//
+// Voreinstellung ist das System. Erst ein Klick legt ein Schema fest; danach
+// gilt die Wahl und wird gespeichert.
 
 export type Thema = "system" | "light" | "dark";
 
 const SCHLUESSEL = "aufschluss-farbschema";
 
-const AUSWAHL: { id: Thema; label: string }[] = [
-  { id: "system", label: "System" },
-  { id: "light", label: "Hell" },
-  { id: "dark", label: "Dunkel" },
-];
+function systemIstDunkel(): boolean {
+  return (
+    typeof window !== "undefined" &&
+    window.matchMedia("(prefers-color-scheme: dark)").matches
+  );
+}
 
 export function liesThema(): Thema {
   try {
     const wert = localStorage.getItem(SCHLUESSEL);
-    if (wert === "light" || wert === "dark" || wert === "system") return wert;
+    if (wert === "light" || wert === "dark") return wert;
   } catch {
     // Speicherzugriff kann gesperrt sein; dann gilt die Systemeinstellung.
   }
@@ -41,31 +45,47 @@ export function wendeThemaAn(thema: Thema): void {
 
 export function ThemaSchalter() {
   const [thema, setzeThema] = useState<Thema>(liesThema);
+  // Solange das System gilt, folgt die Anzeige der Systemeinstellung.
+  const [systemDunkel, setzeSystemDunkel] = useState<boolean>(systemIstDunkel);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    const auf = (e: MediaQueryListEvent) => setzeSystemDunkel(e.matches);
+    mq.addEventListener("change", auf);
+    return () => mq.removeEventListener("change", auf);
+  }, []);
 
   useEffect(() => {
     wendeThemaAn(thema);
     try {
-      localStorage.setItem(SCHLUESSEL, thema);
+      if (thema === "system") localStorage.removeItem(SCHLUESSEL);
+      else localStorage.setItem(SCHLUESSEL, thema);
     } catch {
       // Ohne Speicher bleibt die Wahl auf diese Sitzung beschraenkt.
     }
   }, [thema]);
 
+  const istDunkel = thema === "dark" || (thema === "system" && systemDunkel);
+  // Angezeigt wird das Ziel des Klicks, nicht der aktuelle Zustand.
+  const ziel = istDunkel ? "light" : "dark";
+  const beschriftung = istDunkel
+    ? "Zu hellem Farbschema wechseln"
+    : "Zu dunklem Farbschema wechseln";
+
   return (
-    <div className="thema" role="group" aria-label="Farbschema">
-      {AUSWAHL.map((a) => (
-        <button
-          key={a.id}
-          type="button"
-          className={`kern-btn ${
-            thema === a.id ? "kern-btn--primary" : "kern-btn--secondary"
-          } kern-btn--x-small`}
-          aria-pressed={thema === a.id}
-          onClick={() => setzeThema(a.id)}
-        >
-          <span className="kern-label">{a.label}</span>
-        </button>
-      ))}
-    </div>
+    <button
+      type="button"
+      className="thema-schalter"
+      onClick={() => setzeThema(ziel)}
+      title={beschriftung}
+      aria-label={beschriftung}
+    >
+      <span
+        className={`kern-icon kern-icon--small kern-icon--${
+          istDunkel ? "light-mode" : "dark-mode"
+        }`}
+        aria-hidden="true"
+      />
+    </button>
   );
 }
