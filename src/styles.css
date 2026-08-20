@@ -80,7 +80,7 @@ main {
   /* Oben mehr Luft als seitlich: die Navigation sitzt direkt darueber und die
      KERN-Headings bringen nur wenige Pixel eigenes Baseline-Padding mit. */
   padding: var(--kern-metric-space-2x-large) var(--kern-metric-space-default)
-    var(--kern-metric-space-3x-large);
+    var(--kern-metric-space-5x-large);
 }
 
 /* Erste Ueberschrift einer Ansicht: kein zusaetzlicher Abstand nach oben,
@@ -317,7 +317,7 @@ code {
   border-top: var(--kern-metric-border-width-default) solid
     var(--kern-color-layout-border-level-1);
   background: var(--kern-color-layout-background-level-1);
-  padding: var(--kern-metric-space-default) 0 var(--kern-metric-space-large);
+  padding: var(--kern-metric-space-x-large) 0 var(--kern-metric-space-x-large);
   font-size: var(--kern-font-size-14);
 }
 
