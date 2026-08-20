@@ -72,8 +72,14 @@ export default function App() {
             aufschluss-Demonstrator · Open Source unter EUPL-1.2 · Beitrag zur
             SPRIND/BMDS-Mission „Deutschland, was geht?" (Problemfeld:
             Verwaltung in Alltagssprache) · gebaut mit dem KERN-UX-Designsystem
-            der deutschen Verwaltung (@kern-ux/native) · fiktiver Musterfall,
-            der Demonstrator zeigt die Struktur und rechnet kein Wohngeld
+            der deutschen Verwaltung (@kern-ux/native)
+          </p>
+          <p className="fuss-hinweis">
+            Alle Musterfälle sind fiktiv. Personen, Aktenzeichen und Beträge
+            sind erfunden und nur an realistischen Größenordnungen orientiert;
+            eine Wohngeld-Berechnung findet nicht statt. Gezeigt wird die
+            Struktur. Was als Zielbild markiert ist, skizziert die Anwendung und
+            läuft nicht auf echten Vergabedaten.
           </p>
         </div>
       </footer>

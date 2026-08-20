@@ -77,13 +77,6 @@ export function Start({ gehe }: { gehe: (r: RouteId) => void }) {
         ))}
       </ul>
 
-      <p className="start-fussnote">
-        Der Demonstrator arbeitet mit einem fiktiven Musterfall. Personen,
-        Aktenzeichen und Beträge sind erfunden und nur an realistischen
-        Größenordnungen orientiert; eine Wohngeld-Berechnung findet nicht statt.
-        Gezeigt wird die Struktur. Was als Zielbild markiert ist, skizziert die
-        Anwendung und läuft nicht auf echten Vergabedaten.
-      </p>
     </>
   );
 }

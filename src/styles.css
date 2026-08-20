@@ -307,6 +307,12 @@ code {
 }
 
 /* Fusszeile */
+.fuss-hinweis {
+  margin-top: var(--kern-metric-space-small);
+  color: var(--kern-color-layout-text-muted);
+  max-width: var(--kern-1024);
+}
+
 .app-footer {
   border-top: var(--kern-metric-border-width-default) solid
     var(--kern-color-layout-border-level-1);
@@ -435,15 +441,6 @@ code {
   font-size: var(--kern-font-size-16);
 }
 
-.start-fussnote {
-  margin-top: var(--kern-metric-space-2x-large);
-  padding-top: var(--kern-metric-space-default);
-  border-top: var(--kern-metric-border-width-light) solid
-    var(--kern-color-layout-border);
-  color: var(--kern-color-layout-text-muted);
-  font-size: var(--kern-font-size-14);
-  max-width: var(--kern-736);
-}
 
 /* ============================================================
    Architekturbild

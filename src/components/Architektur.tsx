@@ -184,9 +184,10 @@ export function Architektur({ hervorheben }: { hervorheben?: Fall }) {
         </svg>
       </div>
       <figcaption>
-        Eine Engine, zwei Fälle. Was in der Förderphase entsteht, liegt in der
-        Mitte: Schema, Compiler, Renderer. Die Ausgaben rechts sind Renderings
-        derselben geprüften Struktur.
+        In der Mitte liegt, was in der Förderphase entsteht: das Schema, der
+        Textbaustein-Compiler und der Renderer. Links laufen die Vorgänge
+        hinein, rechts sind alle Ausgaben Renderings derselben geprüften
+        Struktur.
       </figcaption>
     </figure>
   );
