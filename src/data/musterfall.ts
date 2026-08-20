@@ -18,7 +18,11 @@ export const musterfall: Bescheid = {
     leistung: {
       name: "Wohngeld (Mietzuschuss)",
       rechtsgrundlage: "Wohngeldgesetz (WoGG)",
-      fimLeistungsId: "99107013001000",
+      // fimLeistungsId bewusst leer: Das Schema haelt das Feld als Anschluss an
+      // den LeiKa-Leistungsschluessel vor. Der konkrete Schluessel fuer Wohngeld
+      // ist hier nicht belegt, und eine plausibel aussehende 99er-Kennung waere
+      // eine Erfindung. Wird nachgetragen, sobald am FIM-Portal geprueft.
+      // TODO: VERIFY gegen fimportal.de/kataloge
     },
     aktenzeichen: "WG-2026-004711",
     datum: "2026-08-14",

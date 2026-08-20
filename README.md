@@ -1,8 +1,8 @@
 # aufschluss – Demonstrator
 
 Bescheide als strukturierter, offener Datensatz statt als Fließtext. Der Demonstrator zeigt
-einen Wohngeld-Bewilligungsbescheid als **eine Datenquelle mit drei gleichberechtigten
-Ansichten**:
+einen Wohngeld-Bewilligungsbescheid, der **dreimal aus demselben Datensatz ausgegeben**
+wird:
 
 1. **Rechtssicherer Volltext** – bausteinbasiert, mit Normbezügen, wie er heute aus
    Fachverfahren kommt

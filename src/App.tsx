@@ -187,9 +187,9 @@ function MaschinenformatView() {
       <p className="ansicht-intro">
         Derselbe Bescheid als offener Datensatz: Tenor, Berechnung, Fristen und
         Rechtsbehelf sind maschinenlesbare Felder – nutzbar für Kalender-Fristen,
-        Wallets, Fachverfahren und Dritte. Die Sprache liegt nicht im Datensatz,
-        sondern in juristisch freigegebenen Baustein-Paaren; nur fallindividuelle
-        Passagen stehen als Freitext im Datensatz und tragen das Flag{" "}
+        Wallets, Fachverfahren und Dritte. Die Sprache selbst sitzt außerhalb
+        des Datensatzes, in juristisch freigegebenen Baustein-Paaren. Nur
+        fallindividuelle Passagen stehen als Freitext darin, markiert mit{" "}
         <code>original: true</code>.
       </p>
       <div className="schalter-gruppe" role="group" aria-label="Datensatz oder Schema anzeigen">
@@ -266,7 +266,7 @@ export default function App() {
       </div>
       <main id="hauptinhalt" className="inhalt-breite">
         <h1 className="kern-heading-large">
-          Ein Wohngeld-Bescheid, drei gleichberechtigte Ansichten
+          Ein Wohngeld-Bescheid, dreimal aus demselben Datensatz ausgegeben
         </h1>
         <p className="einleitung">
           Der Bescheid existiert hier als strukturierter, offener Datensatz
@@ -318,9 +318,9 @@ export default function App() {
             {a.id === "alltagssprache" && (
               <>
                 <p className="ansicht-intro">
-                  Dieselben Daten, dieselbe Reihenfolge, dieselben Fakten – aber
-                  in Alltagssprache. Fallindividuelle Passagen werden nicht
-                  übersetzt, sondern als Originaltext markiert übernommen.
+                  Dieselben Felder in Alltagssprache, in derselben Reihenfolge
+                  und mit denselben Zahlen. Fallindividuelle Passagen bleiben
+                  wörtlich stehen und sind als Originaltext markiert.
                 </p>
                 <WstfBadge modus="alltag" />
                 <BescheidDokument modus="alltag" />
