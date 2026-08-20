@@ -203,7 +203,7 @@ function MaschinenformatView() {
           aria-pressed={zeige === "datensatz"}
           onClick={() => setZeige("datensatz")}
         >
-          Bescheid-Datensatz
+          <span className="kern-label">Bescheid-Datensatz</span>
         </button>
         <button
           type="button"
@@ -213,7 +213,7 @@ function MaschinenformatView() {
           aria-pressed={zeige === "schema"}
           onClick={() => setZeige("schema")}
         >
-          JSON-Schema (v0)
+          <span className="kern-label">JSON-Schema (v0)</span>
         </button>
       </div>
       <pre className="json-ansicht" tabIndex={0} aria-label={zeige === "datensatz" ? "Bescheid als JSON-Datensatz" : "JSON-Schema des Bescheids"}>
