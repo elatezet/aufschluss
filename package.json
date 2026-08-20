@@ -9,7 +9,8 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --port 4173 --strictPort",
-    "screenshots": "node scripts/screenshots.mjs"
+    "screenshots": "node scripts/screenshots.mjs",
+    "prebuild": "node scripts/schema-public.mjs"
   },
   "dependencies": {
     "@kern-ux/native": "^2.7.2",

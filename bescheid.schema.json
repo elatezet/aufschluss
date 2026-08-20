@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://elatezet.github.io/aufschluss/bescheid.schema.json",
+  "$id": "https://aufschluss.vercel.app/bescheid.schema.json",
   "title": "Bescheid (v0)",
   "description": "aufschluss v0 – ein Verwaltungsbescheid als strukturierter, offener Datensatz. Aus dieser einen Quelle entstehen deterministisch gleichberechtigte Renderings: rechtssicherer Volltext, Alltagssprache, Maschinenformat. Anschlussfaehig an FIM-Datenfelder/XOEV gedacht (Arbeitsstandard-Vorschlag, kein beschlossener Standard). Fallindividuelle Freitext-Passagen tragen das Flag original=true und werden in allen Sprach-Renderings unveraendert uebernommen, nie uebersetzt.",
   "type": "object",
