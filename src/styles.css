@@ -118,6 +118,46 @@ main > h1 {
   margin-top: 0;
 }
 
+/* Aufschlag der Startseite: Problem und Ansatz nebeneinander. Zwei Spalten,
+   damit das Statement als Block gelesen wird und nicht als Fliesstext, und
+   damit es vertikal wenig Platz braucht. Unter 640px untereinander. */
+.aufschlag {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--kern-metric-space-large);
+  margin: var(--kern-metric-space-large) 0 0;
+  padding: var(--kern-metric-space-large) 0 0;
+  border-top: var(--kern-metric-border-width-default) solid
+    var(--kern-color-layout-border);
+}
+
+.aufschlag-teil {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kern-metric-space-small);
+}
+
+.aufschlag-teil p {
+  margin: 0;
+}
+
+/* Marke statt Ueberschriftengroesse: die Ebene ist h2, die Optik bleibt eine
+   Auszeichnung, damit sie nicht mit der Seitenueberschrift konkurriert. */
+.aufschlag-marke {
+  margin: 0;
+  font-size: var(--kern-font-size-12);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--kern-color-layout-text-muted);
+  font-weight: var(--kern-typography-font-weight-label-default);
+}
+
+@media (max-width: 640px) {
+  .aufschlag {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Ansichts-Umschalter. KERN liefert keine Tab-Komponente, daher eigenes
    Tab-Pattern (role=tablist) auf KERN-Tokens. */
 .tabs {

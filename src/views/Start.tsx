@@ -39,16 +39,56 @@ export function Start({ gehe }: { gehe: (r: RouteId) => void }) {
   return (
     <>
       <h1 className="kern-heading-large">
-        Jede Fassung des Bescheids entsteht aus einem geprüften Datensatz
+        Bescheide, die man beim ersten Lesen versteht
       </h1>
       <p className="einleitung">
-        Tenor, Begründung mit Normbezug, Berechnung, Fristen und Rechtsbehelf
-        werden Felder in einem offenen Schema. Aus dieser einen Quelle erzeugt
-        ein Renderer den rechtsverbindlichen Volltext, eine Fassung in
-        Alltagssprache und ein Maschinenformat für Kalender und Fachverfahren.
-        Die juristische Prüfung wandert vom einzelnen Bescheid auf den
-        Textbaustein.
+        Dieser Demonstrator zeigt, wie ein Bescheid entstehen kann, ohne dass
+        Verständlichkeit und Rechtssicherheit gegeneinander stehen. Alles hier
+        läuft mit erfundenen Musterfällen.
       </p>
+
+      {/* Problem und Ansatz zuerst, in Alltagssprache und ohne Fachvokabular:
+          eine Demo über Verständlichkeit darf nicht selbst Vorwissen
+          voraussetzen. Die Fachbegriffe kommen erst im Architekturbild. */}
+      <div className="aufschlag">
+        <section className="aufschlag-teil" aria-labelledby="das-problem">
+          <h2 className="aufschlag-marke" id="das-problem">
+            Das Problem
+          </h2>
+          <p>
+            Ein Bescheid ist der Brief, mit dem ein Amt entscheidet: über
+            Wohngeld, über einen Antrag, über eine Rückzahlung. Geschrieben wird
+            er so, dass er vor Gericht hält, und nicht so, dass ihn der
+            Empfänger versteht.
+          </p>
+          <p>
+            Das hat Folgen. Bei der Grundsicherung im Alter nehmen rund 62
+            Prozent der Berechtigten ihren Anspruch nicht wahr, auch weil das
+            Verfahren als zu kompliziert und schwer verständlich gilt (DIW
+            2019). Im Amt kommt jeder unverstandene Bescheid zurück: als Anruf,
+            als Nachfrage am Schalter, als Widerspruch, der sachlich unbegründet
+            ist und trotzdem bearbeitet werden muss.
+          </p>
+        </section>
+        <section className="aufschlag-teil" aria-labelledby="der-ansatz">
+          <h2 className="aufschlag-marke" id="der-ansatz">
+            Der Ansatz
+          </h2>
+          <p>
+            Der Bescheid wird hier zuerst als Daten festgehalten und erst danach
+            in Sprache gebracht. Entscheidung, Berechnung, Fristen und
+            Rechtsmittel liegen als einzelne Felder vor, nicht als ein Block
+            Text.
+          </p>
+          <p>
+            Aus denselben Feldern entstehen mehrere Fassungen desselben
+            Bescheids, die alle dasselbe sagen: der rechtsverbindliche Text,
+            eine Fassung in Alltagssprache, eine englische und eine für
+            Maschinen, die die Frist in den Kalender legt. Geprüft wird dabei
+            einmal der Textbaustein und nicht jeder einzelne Brief.
+          </p>
+        </section>
+      </div>
 
       <h2 className="kern-heading-medium abschnitt-titel">Die Architektur</h2>
       <Architektur />
