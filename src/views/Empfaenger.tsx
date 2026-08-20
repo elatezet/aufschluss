@@ -42,6 +42,16 @@ function tageBis(iso: string): number {
   return Math.round((ausIso(iso).getTime() - h) / 86400000);
 }
 
+// Klartext fuer die Entscheidungsarten des Schemas. Ohne diese Zuordnung
+// stand der rohe Feldwert in der Oberflaeche.
+const ENTSCHEIDUNG: Record<string, string> = {
+  bewilligung: "Bewilligt",
+  teilbewilligung: "Teilweise bewilligt",
+  ablehnung: "Abgelehnt",
+  aufhebung: "Aufgehoben, Betrag wird zurückgefordert",
+  aenderung: "Geändert",
+};
+
 type Termin = {
   id: string;
   titel: string;
@@ -172,9 +182,7 @@ export function Empfaenger() {
       <dl className="fakten">
         <div>
           <dt>Ergebnis</dt>
-          <dd>
-            {t.entscheidung === "bewilligung" ? "Bewilligt" : t.entscheidung}
-          </dd>
+          <dd>{ENTSCHEIDUNG[t.entscheidung] ?? t.entscheidung}</dd>
         </div>
         {t.leistungshoehe && (
           <div>
