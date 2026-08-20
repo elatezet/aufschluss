@@ -36,6 +36,15 @@ function datumDe(iso: string): string {
   return `${t}.${m}.${j}`;
 }
 
+// Wochentag zum Datum: bei einer Frist ist er die Information, die im Kalender
+// zaehlt. Gerechnet, nicht hinterlegt.
+function wochentagDe(iso: string): string {
+  return ausIso(iso).toLocaleDateString("de-DE", {
+    weekday: "short",
+    timeZone: "UTC",
+  });
+}
+
 function tageBis(iso: string): number {
   const heute = new Date();
   const h = Date.UTC(heute.getFullYear(), heute.getMonth(), heute.getDate());
@@ -208,36 +217,60 @@ export function Empfaenger() {
       </dl>
 
       <h2 className="kern-heading-medium abschnitt-titel">Ihre Termine</h2>
-      <ul className="termine">
-        {liste.map((termin) => {
-          const rest = termin.datum ? tageBis(termin.datum) : null;
-          return (
-            <li key={termin.id} className="termin">
-              <p className="termin-titel">{termin.titel}</p>
-              <p className="termin-datum">
-                {termin.laufend ? (
-                  <span>ohne festes Datum</span>
-                ) : (
-                  <>
-                    <strong>{datumDe(termin.datum!)}</strong>
-                    {rest !== null && (
-                      <span className="termin-rest">
-                        {rest > 0
-                          ? `noch ${rest} Tage`
-                          : rest === 0
-                            ? "heute"
-                            : "abgelaufen"}
+      {/* Datumsgefuehrte Tabelle statt Karten: das Datum steht in einer eigenen
+          Spalte und die Termine liegen untereinander auf einer Achse, wie in
+          einem Kalender. Kasten und farbiger Balken je Termin entfallen. */}
+      <table className="kern-table termine">
+        <caption className="visually-hidden">
+          Termine und Fristen aus diesem Bescheid
+        </caption>
+        <thead>
+          <tr className="kern-table__row">
+            <th scope="col" className="kern-table__header">
+              Termin
+            </th>
+            <th scope="col" className="kern-table__header">
+              Was zu tun ist
+            </th>
+          </tr>
+        </thead>
+        <tbody className="kern-table__body">
+          {liste.map((termin) => {
+            const rest = termin.datum ? tageBis(termin.datum) : null;
+            return (
+              <tr className="kern-table__row" key={termin.id}>
+                <th scope="row" className="kern-table__header termin-wann">
+                  {termin.laufend ? (
+                    <span className="termin-tag">laufend</span>
+                  ) : (
+                    <>
+                      <span className="termin-tag">
+                        {wochentagDe(termin.datum!)} {datumDe(termin.datum!)}
                       </span>
-                    )}
-                  </>
-                )}
-              </p>
-              <p className="termin-was">{termin.was}</p>
-              <p className="termin-grundlage">Berechnet aus: {termin.grundlage}</p>
-            </li>
-          );
-        })}
-      </ul>
+                      {rest !== null && (
+                        <span className="termin-rest">
+                          {rest > 0
+                            ? `noch ${rest} Tage`
+                            : rest === 0
+                              ? "heute"
+                              : "abgelaufen"}
+                        </span>
+                      )}
+                    </>
+                  )}
+                </th>
+                <td className="kern-table__cell">
+                  <span className="termin-titel">{termin.titel}</span>
+                  <span className="termin-was">{termin.was}</span>
+                  <span className="termin-grundlage">
+                    Berechnet aus: {termin.grundlage}
+                  </span>
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
 
       <p className="aktion">
         <a

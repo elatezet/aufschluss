@@ -331,13 +331,21 @@ export function Bescheid() {
                 danach deterministisch ausgespielt. Zur Laufzeit läuft auch hier
                 kein Sprachmodell.
               </p>
-              <p className="sprach-hinweis">
-                Beispielübersetzung ohne juristische Freigabe. Die Freigabe je
-                Baustein und die Zielsprachen Türkisch, Ukrainisch, Arabisch,
-                Russisch und Polnisch gehören in die Förderphase. Fallindividuelle
-                Passagen bleiben deutsch und sind als Originaltext markiert, sie
-                werden nie übersetzt.
-              </p>
+              <details className="sprach-hinweis">
+                <summary>
+                  <span>Stand der Übersetzung</span>
+                  <span className="wstf-info" aria-hidden="true">
+                    i
+                  </span>
+                </summary>
+                <p>
+                  Beispielübersetzung ohne juristische Freigabe. Die Freigabe je
+                  Baustein und die Zielsprachen Türkisch, Ukrainisch, Arabisch,
+                  Russisch und Polnisch gehören in die Förderphase.
+                  Fallindividuelle Passagen bleiben deutsch und sind als
+                  Originaltext markiert, sie werden nie übersetzt.
+                </p>
+              </details>
               <BescheidDokument modus="en" />
             </>
           )}

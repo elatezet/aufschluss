@@ -52,25 +52,46 @@ function Gegenueberstellung() {
         Lesbarkeit {wAmtlich.wert.toLocaleString("de-DE")} gegenüber{" "}
         {wAlltag.wert.toLocaleString("de-DE")} nach Wiener Sachtextformel
       </p>
-      <div className="gegenueber">
-        <div className="gegenueber-kopf" aria-hidden="true">
-          <span>Rechtsverbindlich, wird versandt</span>
-          <span>Alltagssprache, dieselbe Struktur</span>
-        </div>
-        {paare
-          .filter((p) => p.amtlich || p.alltag)
-          .map((p) => (
-            <div className="gegenueber-zeile" key={p.titel}>
-              <h2 className="gegenueber-titel kern-heading-small">{p.titel}</h2>
-              <div className="gegenueber-paar">
-                <p lang="de">{p.amtlich}</p>
-                <p lang="de" className="gegenueber-alltag">
+      {/* Eine Gegenueberstellung derselben Abschnitte in zwei Fassungen ist
+          tabellarisch: Zeilen sind Abschnitte, Spalten sind Fassungen. Als
+          Tabelle bekommen Screenreader die Zuordnung von Zeile und Spalte
+          mitgeliefert, und die Fassungen brauchen keine farbige Markierung. */}
+      <table className="kern-table gegenueber">
+        <caption className="visually-hidden">
+          Abschnitte des Bescheids in der rechtsverbindlichen Fassung und in
+          Alltagssprache
+        </caption>
+        <thead>
+          <tr className="kern-table__row">
+            <th scope="col" className="kern-table__header">
+              Abschnitt
+            </th>
+            <th scope="col" className="kern-table__header">
+              Rechtsverbindlich, wird versandt
+            </th>
+            <th scope="col" className="kern-table__header">
+              Alltagssprache, dieselbe Struktur
+            </th>
+          </tr>
+        </thead>
+        <tbody className="kern-table__body">
+          {paare
+            .filter((p) => p.amtlich || p.alltag)
+            .map((p) => (
+              <tr className="kern-table__row" key={p.titel}>
+                <th scope="row" className="kern-table__header gegenueber-titel">
+                  {p.titel}
+                </th>
+                <td className="kern-table__cell" lang="de">
+                  {p.amtlich}
+                </td>
+                <td className="kern-table__cell" lang="de">
                   {p.alltag}
-                </p>
-              </div>
-            </div>
-          ))}
-      </div>
+                </td>
+              </tr>
+            ))}
+        </tbody>
+      </table>
     </>
   );
 }

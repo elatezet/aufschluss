@@ -70,11 +70,13 @@ body {
   white-space: nowrap;
 }
 
-/* Kopf */
+/* Kopf: neutrale Flaeche. Eine vollflaechige Aktionsfarbe im Kopf traegt
+   keine Bedeutung und uebertoent alles darunter; die Aktionsfarbe bleibt fuer
+   Links, Knoepfe und die aktive Marke in der Navigation. */
 .app-header {
-  background: var(--kern-color-action-default);
-  color: var(--kern-color-action-on-default);
-  padding: var(--kern-metric-space-default) 0;
+  background: var(--kern-color-layout-background-default);
+  color: var(--kern-color-layout-text-default);
+  padding: var(--kern-metric-space-large) 0;
 }
 
 .app-marke {
@@ -88,6 +90,7 @@ body {
 .app-untertitel {
   margin: 0;
   font-size: var(--kern-font-size-16);
+  color: var(--kern-color-layout-text-muted);
 }
 
 /* Selektor mit Element UND Klasse: main traegt selbst .inhalt-breite, und
@@ -133,7 +136,9 @@ main > h1 {
   gap: var(--kern-metric-space-large);
   margin: var(--kern-metric-space-large) 0 0;
   padding: var(--kern-metric-space-large) 0 0;
-  border-top: var(--kern-metric-border-width-default) solid
+  /* Leichte Linie: 2px setzt das Projekt nur dort, wo eine Flaeche endet
+     (Fusszeile) oder wo Tabs aufsitzen. Mitten im Lesefluss trennt 1px. */
+  border-top: var(--kern-metric-border-width-light) solid
     var(--kern-color-layout-border);
 }
 
@@ -178,7 +183,7 @@ main > h1 {
   display: flex;
   flex-wrap: wrap;
   gap: var(--kern-metric-space-2x-small);
-  border-bottom: var(--kern-metric-border-width-default) solid
+  border-bottom: var(--kern-metric-border-width-light) solid
     var(--kern-color-layout-border);
   margin-top: var(--kern-metric-space-large);
 }
@@ -205,10 +210,15 @@ main > h1 {
   background: var(--kern-color-action-state-indicator-tint-hover-opacity);
 }
 
+/* Aktiver Tab: Flaeche des Panels statt blauer Block, die Zuordnung macht
+   eine schmale Marke oben. Deutlich leiser bei gleicher Klarheit. */
 .tab.aktiv {
-  background: var(--kern-color-action-default);
-  color: var(--kern-color-action-on-default);
-  border-color: var(--kern-color-action-default);
+  background: var(--kern-color-layout-background-default);
+  color: var(--kern-color-layout-text-default);
+  border-color: var(--kern-color-layout-border);
+  border-top-width: var(--kern-metric-border-width-default);
+  border-top-color: var(--kern-color-action-default);
+  padding-top: calc(var(--kern-metric-space-small) - var(--kern-2));
 }
 
 .tab-panel {
@@ -387,8 +397,8 @@ code {
 }
 
 .app-footer {
-  border-top: var(--kern-metric-border-width-default) solid
-    var(--kern-color-layout-border-level-1);
+  border-top: var(--kern-metric-border-width-light) solid
+    var(--kern-color-layout-border);
   background: var(--kern-color-layout-background-level-1);
   padding: var(--kern-metric-space-x-large) 0 var(--kern-metric-space-x-large);
   font-size: var(--kern-font-size-14);
@@ -401,7 +411,7 @@ code {
 .app-header-inhalt {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: var(--kern-metric-space-small) var(--kern-metric-space-large);
 }
@@ -428,11 +438,9 @@ code {
   gap: var(--kern-metric-space-default);
 }
 
-/* KERN hat keinen Knopf fuer eine eingefaerbte Flaeche: kern-btn--secondary
-   zeichnet Rand und Text in der Aktionsfarbe und wird auf dem Kopf unsichtbar.
-   Deshalb hier ein eigener Knopf, der die Farbe des Kopfes erbt und keine
-   eigene setzt. Das Icon kommt aus KERN (CSS-Maske, Data-URI, nichts extern)
-   und wird ueber background-color eingefaerbt. */
+/* Eigener Knopf statt kern-btn: das Icon soll die Textfarbe des Kopfes erben
+   und keine eigene setzen. Das Icon kommt aus KERN (CSS-Maske, Data-URI,
+   nichts extern) und wird ueber background-color eingefaerbt. */
 .thema-schalter {
   display: inline-flex;
   align-items: center;
@@ -442,7 +450,8 @@ code {
   padding: 0;
   background: none;
   color: inherit;
-  border: var(--kern-metric-border-width-light) solid currentColor;
+  border: var(--kern-metric-border-width-light) solid
+    var(--kern-color-layout-border);
   border-radius: var(--kern-metric-border-radius-default);
   cursor: pointer;
 }
@@ -452,8 +461,7 @@ code {
 }
 
 .thema-schalter:hover {
-  background: var(--kern-color-action-on-default);
-  color: var(--kern-color-action-default);
+  background: var(--kern-color-layout-background-level-1);
 }
 
 .hauptnav ul {
@@ -467,10 +475,11 @@ code {
 
 .hauptnav a {
   display: inline-block;
-  padding: var(--kern-metric-space-small) 0;
+  padding: var(--kern-metric-space-default) 0
+    calc(var(--kern-metric-space-small) + var(--kern-2));
   color: var(--kern-color-layout-text-default);
   text-decoration: none;
-  border-bottom: var(--kern-4) solid transparent;
+  border-bottom: var(--kern-2) solid transparent;
   font-weight: var(--kern-typography-font-weight-label-default);
 }
 
@@ -616,50 +625,49 @@ code {
   font-variant-numeric: tabular-nums;
 }
 
+/* Termine: datumsgefuehrte Tabelle. Die Datumsspalte ist fest breit, damit die
+   Termine auf einer Achse liegen; Ziffern tabellarisch, damit die Stellen
+   untereinander stehen. */
 .termine {
-  list-style: none;
-  padding: 0;
-  margin: var(--kern-metric-space-default) 0 0;
-  display: grid;
-  gap: var(--kern-metric-space-small);
+  margin: var(--kern-metric-space-large) 0 0;
 }
 
-.termin {
-  padding: var(--kern-metric-space-default);
-  border: var(--kern-metric-border-width-light) solid
-    var(--kern-color-layout-border);
-  border-left: var(--kern-4) solid var(--kern-color-action-default);
+.termine .termin-wann {
+  width: var(--kern-192);
+  white-space: nowrap;
+  vertical-align: top;
 }
 
-.termin p {
-  margin: 0;
-}
-
-.termin-titel {
-  font-weight: var(--kern-typography-font-weight-body-strong);
-}
-
-.termin-datum {
-  display: flex;
-  align-items: baseline;
-  gap: var(--kern-metric-space-small);
-  margin-top: var(--kern-metric-space-2x-small) !important;
-  font-size: var(--kern-font-size-20);
+.termin-tag {
+  display: block;
+  font-size: var(--kern-font-size-18);
   font-variant-numeric: tabular-nums;
 }
 
 .termin-rest {
+  display: block;
   font-size: var(--kern-font-size-14);
+  font-weight: 400;
   color: var(--kern-color-layout-text-muted);
 }
 
+.termine .kern-table__cell {
+  vertical-align: top;
+}
+
+.termin-titel {
+  display: block;
+  font-weight: var(--kern-typography-font-weight-body-strong);
+}
+
 .termin-was {
-  margin-top: var(--kern-metric-space-x-small) !important;
+  display: block;
   max-width: var(--mass-text);
 }
 
 .termin-grundlage {
-  margin-top: var(--kern-metric-space-2x-small) !important;
+  display: block;
+  margin-top: var(--kern-metric-space-x-small);
   font-size: var(--kern-font-size-12);
   color: var(--kern-color-layout-text-muted);
 }
@@ -684,54 +692,20 @@ code {
   font-variant-numeric: tabular-nums;
 }
 
+/* Gegenueberstellung als Tabelle: die Abschnittsspalte bleibt schmal, die
+   beiden Fassungen teilen den Rest. Keine farbige Markierung der
+   Alltagssprache, die Spaltenueberschrift sagt es. */
 .gegenueber {
-  border-top: var(--kern-metric-border-width-default) solid
-    var(--kern-color-layout-border);
+  margin-top: var(--kern-metric-space-large);
 }
 
-.gegenueber-kopf,
-.gegenueber-paar {
-  display: grid;
-  gap: var(--kern-metric-space-large);
-  grid-template-columns: 1fr 1fr;
+.gegenueber .gegenueber-titel {
+  width: var(--kern-160);
+  vertical-align: top;
 }
 
-.gegenueber-kopf {
-  padding: var(--kern-metric-space-x-small) 0;
-  font-size: var(--kern-font-size-12);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--kern-color-layout-text-muted);
-  border-bottom: var(--kern-metric-border-width-light) solid
-    var(--kern-color-layout-border);
-}
-
-.gegenueber-zeile {
-  padding: var(--kern-metric-space-default) 0;
-  border-bottom: var(--kern-metric-border-width-light) solid
-    var(--kern-color-layout-border);
-}
-
-.gegenueber-titel {
-  margin: 0 0 var(--kern-metric-space-x-small);
-}
-
-.gegenueber-paar p {
-  margin: 0;
-}
-
-.gegenueber-alltag {
-  border-left: var(--kern-4) solid var(--kern-color-feedback-success);
-  padding-left: var(--kern-metric-space-small);
-}
-
-@media (max-width: 640px) {
-  .gegenueber-kopf {
-    display: none;
-  }
-  .gegenueber-paar {
-    grid-template-columns: 1fr;
-  }
+.gegenueber .kern-table__cell {
+  vertical-align: top;
 }
 
 .auskunft-kopf {
@@ -773,7 +747,8 @@ code {
   width: 100%;
   justify-content: space-between;
   gap: var(--kern-metric-space-small);
-  padding: var(--kern-metric-space-small) 0;
+  padding: var(--kern-metric-space-default) var(--kern-metric-space-small);
+  margin: 0 calc(-1 * var(--kern-metric-space-small));
   background: none;
   border: none;
   font: inherit;
@@ -783,13 +758,20 @@ code {
   cursor: pointer;
 }
 
+/* Kein Unterstreichen beim Hover: das ist ein Aufklapper und kein Link.
+   Die Rueckmeldung kommt aus der Flaeche. */
 .auskunft-frage:hover {
-  text-decoration: underline;
+  background: var(--kern-color-layout-background-level-1);
 }
 
 .auskunft-antwort {
   margin: 0 0 var(--kern-metric-space-default);
   max-width: var(--mass-text);
+}
+
+/* Aufschlag zwischen Abschnitts-Ueberschrift und erster Zeile der Liste. */
+.auskunft-liste {
+  margin-top: var(--kern-metric-space-large);
 }
 
 /* ============================================================
@@ -968,8 +950,8 @@ code {
    ============================================================ */
 
 .fallschalter {
-  margin: var(--kern-metric-space-default) 0;
-  padding: var(--kern-metric-space-small) 0;
+  margin: var(--kern-metric-space-x-large) 0;
+  padding: var(--kern-metric-space-large) 0;
   border-top: var(--kern-metric-border-width-light) solid
     var(--kern-color-layout-border);
   border-bottom: var(--kern-metric-border-width-light) solid
@@ -989,13 +971,29 @@ code {
   max-width: var(--mass-text);
 }
 
-/* Hinweis zum Status der Uebersetzung */
+/* Hinweis zum Status der Uebersetzung: dieselbe leise Zeile wie die
+   Lesbarkeitsangabe, Erklaerung hinter (i). Ein Kasten mit Balken zog mehr
+   Aufmerksamkeit als der Hinweis wert ist. */
+.sprach-hinweis > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kern-metric-space-x-small);
+  cursor: pointer;
+  list-style: none;
+  width: fit-content;
+}
+
+.sprach-hinweis > summary::-webkit-details-marker {
+  display: none;
+}
+
 .sprach-hinweis {
   margin: 0 0 var(--kern-metric-space-default);
-  padding: var(--kern-metric-space-small) var(--kern-metric-space-default);
-  border-left: var(--kern-4) solid var(--kern-color-layout-border);
-  background: var(--kern-color-layout-background-level-1);
   font-size: var(--kern-font-size-14);
   color: var(--kern-color-layout-text-muted);
+}
+
+.sprach-hinweis p {
+  margin: var(--kern-metric-space-x-small) 0 0;
   max-width: var(--mass-text);
 }

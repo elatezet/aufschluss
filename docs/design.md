@@ -207,6 +207,34 @@ Das Kartenraster der Startseite verlangt `minmax(var(--kern-384), 1fr)`. Im
 1024er Inhaltsbereich ergibt das zwei Spalten. Mit den früheren 19rem wurden es
 drei und die vierte Karte stand allein in der zweiten Zeile.
 
+## Ruhe als Voreinstellung
+
+Der Demonstrator zeigt Bescheide. Alles, was um den Inhalt herum um
+Aufmerksamkeit konkurriert, arbeitet gegen die eigene These. Daraus folgen vier
+Regeln:
+
+**Linien sind 1px.** Zwei Pixel bleiben der Summenzeile einer Tabelle
+vorbehalten. Um jede Trennlinie steht Luft, mindestens 24px.
+
+**Die Aktionsfarbe markiert Aktionen.** Links, Knöpfe und die aktive Marke in
+der Navigation, nichts sonst. Der Kopf ist eine neutrale Fläche; eine
+vollflächige Aktionsfarbe dort trägt keine Bedeutung und übertönt, was darunter
+steht. Der aktive Tab zeigt die Fläche seines Panels und eine schmale Marke
+oben statt eines blauen Blocks.
+
+**Kein farbiger Balken links.** Er war dreimal im Einsatz, um eine Karte, eine
+Frist oder eine Fassung auszuzeichnen, und hat jedes Mal Struktur durch Farbe
+ersetzt. Wo etwas gegenübergestellt oder aufgelistet wird, ist das eine
+**Tabelle**: Zeilen und Spalten mit Überschriften. Screenreader bekommen die
+Zuordnung mitgeliefert, und Fassungen brauchen keine Einfärbung, weil die
+Spaltenüberschrift sie benennt. Die einzige Ausnahme bleibt die Markierung von
+Originaltext im Bescheid, weil sie rechtlich etwas aussagt.
+
+**Dauerinformation gehört hinter ein (i).** Lesbarkeitswert und Hinweis zum
+Stand der Übersetzung stehen als leise Zeile mit Aufklapper, nicht als Kasten.
+Ein Aufklapper unterstreicht beim Hover nicht: er ist kein Link, die Rückmeldung
+kommt aus der Fläche.
+
 ## Barrierefreiheit
 
 Anspruch ist WCAG 2.1 AA, **gemessen statt geschätzt**. Der Durchlauf am
