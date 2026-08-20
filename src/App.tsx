@@ -1,4 +1,5 @@
 import { useRoute, type RouteId } from "./lib/route";
+import { ThemaSchalter } from "./components/Thema";
 import { Start } from "./views/Start";
 import { Bescheid } from "./views/Bescheid";
 import { Verwaltung } from "./views/Verwaltung";
@@ -37,26 +38,31 @@ export default function App() {
         </div>
       </header>
 
-      <nav className="hauptnav" aria-label="Ansichten">
-        <div className="inhalt-breite">
-          <ul>
-            {NAV.map((n) => (
-              <li key={n.id}>
-                <a
-                  href={`#/${n.id}`}
-                  aria-current={route === n.id ? "page" : undefined}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    gehe(n.id);
-                  }}
-                >
-                  {n.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+      {/* Die Leiste traegt Flaeche und Trennlinie. Der Farbschema-Umschalter
+          steht neben <nav> und nicht darin: er ist keine Navigation. */}
+      <div className="leiste">
+        <div className="inhalt-breite leiste-inhalt">
+          <nav className="hauptnav" aria-label="Ansichten">
+            <ul>
+              {NAV.map((n) => (
+                <li key={n.id}>
+                  <a
+                    href={`#/${n.id}`}
+                    aria-current={route === n.id ? "page" : undefined}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      gehe(n.id);
+                    }}
+                  >
+                    {n.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <ThemaSchalter />
         </div>
-      </nav>
+      </div>
 
       <main id="hauptinhalt" className="inhalt-breite">
         {route === "start" && <Start gehe={gehe} />}

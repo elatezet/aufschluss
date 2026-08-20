@@ -65,13 +65,13 @@ export function Start({ gehe }: { gehe: (r: RouteId) => void }) {
                 gehe(e.route);
               }}
             >
-              <span className="einstieg-kopf">
-                <span className="einstieg-titel">{e.titel}</span>
-                <span className={`stand stand--${e.stand}`}>
-                  {e.stand === "gebaut" ? "gebaut" : "Zielbild"}
-                </span>
-              </span>
+              <span className="einstieg-titel">{e.titel}</span>
               <span className="einstieg-text">{e.text}</span>
+              {/* Der Reifegrad steht am Kartenfuss und konkurriert damit nicht
+                  mehr mit der Ueberschrift um die erste Aufmerksamkeit. */}
+              <span className={`stand stand--${e.stand}`}>
+                Stand: {e.stand === "gebaut" ? "gebaut" : "Zielbild"}
+              </span>
             </a>
           </li>
         ))}

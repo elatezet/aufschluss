@@ -4,6 +4,14 @@
    getragen werden. KERN-Komponentenklassen stehen direkt im Markup;
    hier stehen nur Layout und die Teile, fuer die KERN keine Komponente hat. */
 
+/* Eine einzige projekteigene Variable: das Textmass. Der Wert kommt aus einem
+   KERN-Groessentoken, nur die Rolle ist hier benannt. 46rem ergaben bei Fira
+   Sans 16px gemessene 98 Zeichen je Zeile und lagen damit weit ueber der
+   Leseempfehlung von 45 bis 80; 32rem ergeben rund 68. */
+:root {
+  --mass-text: var(--kern-512);
+}
+
 html {
   font-size: 100%;
 }
@@ -76,11 +84,18 @@ body {
   font-size: var(--kern-font-size-16);
 }
 
-main {
-  /* Oben mehr Luft als seitlich: die Navigation sitzt direkt darueber und die
-     KERN-Headings bringen nur wenige Pixel eigenes Baseline-Padding mit. */
-  padding: var(--kern-metric-space-2x-large) var(--kern-metric-space-default)
-    var(--kern-metric-space-5x-large);
+/* Selektor mit Element UND Klasse: main traegt selbst .inhalt-breite, und
+   eine Klasse ist spezifischer als ein Elementname. Ein blosses `main { }`
+   verliert deshalb gegen `.inhalt-breite { padding: 0 1rem }` und die
+   Innenabstaende oben und unten fielen auf 0. */
+main.inhalt-breite {
+  /* Oben und unten deutlich mehr Luft als seitlich. Die Leiste sitzt direkt
+     ueber der ersten Ueberschrift, und die KERN-Headings bringen nur wenige
+     Pixel eigenes Baseline-Padding mit; 40px lasen sich dort gedraengt.
+     Unten steht der Wert aus der Groessenskala (96px), weil die Abstandsskala
+     bei 64px endet und der Inhalt sonst an der Fusszeile klebt. */
+  padding: var(--kern-metric-space-5x-large) var(--kern-metric-space-default)
+    var(--kern-96);
 }
 
 /* Erste Ueberschrift einer Ansicht: kein zusaetzlicher Abstand nach oben,
@@ -99,7 +114,7 @@ main > h1 {
 }
 
 .einleitung {
-  max-width: var(--kern-736);
+  max-width: var(--mass-text);
   margin-top: 0;
 }
 
@@ -143,7 +158,7 @@ main > h1 {
 }
 
 .ansicht-intro {
-  max-width: var(--kern-736);
+  max-width: var(--mass-text);
   margin-top: 0;
 }
 
@@ -193,7 +208,7 @@ main > h1 {
 
 .wstf-detail {
   margin: var(--kern-metric-space-x-small) 0 0;
-  max-width: var(--kern-736);
+  max-width: var(--mass-text);
 }
 
 /* Bescheid-Dokument */
@@ -226,7 +241,7 @@ main > h1 {
 }
 
 .bescheid-dokument p {
-  max-width: var(--kern-736);
+  max-width: var(--mass-text);
 }
 
 .normliste {
@@ -342,10 +357,25 @@ code {
   text-decoration: underline;
 }
 
-.hauptnav {
+.leiste {
   background: var(--kern-color-layout-background-level-1);
   border-bottom: var(--kern-metric-border-width-light) solid
     var(--kern-color-layout-border);
+}
+
+.leiste-inhalt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kern-metric-space-x-small) var(--kern-metric-space-large);
+}
+
+.thema {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kern-metric-space-2x-small);
+  padding: var(--kern-metric-space-2x-small) 0;
 }
 
 .hauptnav ul {
@@ -384,7 +414,9 @@ code {
   margin: var(--kern-metric-space-default) 0 0;
   display: grid;
   gap: var(--kern-metric-space-default);
-  grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+  /* 24rem ergeben im 1024er Inhaltsbereich zwei Spalten. Mit 19rem wurden es
+     drei und die vierte Karte stand allein in der zweiten Zeile. */
+  grid-template-columns: repeat(auto-fit, minmax(var(--kern-384), 1fr));
 }
 
 .einstieg {
@@ -403,13 +435,6 @@ code {
   border-color: var(--kern-color-action-default);
 }
 
-.einstieg-kopf {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--kern-metric-space-small);
-}
-
 .einstieg-titel {
   font-weight: var(--kern-typography-font-weight-heading-default);
   font-size: var(--kern-font-size-18);
@@ -420,12 +445,11 @@ code {
 }
 
 .stand {
-  flex: none;
-  font-size: var(--kern-font-size-12);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  padding: 2px var(--kern-metric-space-x-small);
-  border: var(--kern-metric-border-width-light) solid currentColor;
+  margin-top: auto;
+  padding-top: var(--kern-metric-space-small);
+  border-top: var(--kern-metric-border-width-light) solid
+    var(--kern-color-layout-border);
+  font-size: var(--kern-font-size-14);
 }
 
 .stand--gebaut {
@@ -439,6 +463,7 @@ code {
 .einstieg-text {
   color: var(--kern-color-layout-text-muted);
   font-size: var(--kern-font-size-16);
+  margin-bottom: var(--kern-metric-space-x-small);
 }
 
 
@@ -468,7 +493,7 @@ code {
   margin-top: var(--kern-metric-space-x-small);
   color: var(--kern-color-layout-text-muted);
   font-size: var(--kern-font-size-14);
-  max-width: var(--kern-736);
+  max-width: var(--mass-text);
 }
 
 .dia-eyebrow {
@@ -552,7 +577,7 @@ code {
 
 .termin-was {
   margin-top: var(--kern-metric-space-x-small) !important;
-  max-width: var(--kern-736);
+  max-width: var(--mass-text);
 }
 
 .termin-grundlage {
@@ -568,7 +593,7 @@ code {
 .aktion-hinweis {
   color: var(--kern-color-layout-text-muted);
   font-size: var(--kern-font-size-14);
-  max-width: var(--kern-736);
+  max-width: var(--mass-text);
 }
 
 /* ============================================================
@@ -686,7 +711,7 @@ code {
 
 .auskunft-antwort {
   margin: 0 0 var(--kern-metric-space-default);
-  max-width: var(--kern-736);
+  max-width: var(--mass-text);
 }
 
 /* ============================================================
@@ -836,7 +861,7 @@ code {
 
 .abdeckung-anteil {
   margin: 0;
-  max-width: var(--kern-736);
+  max-width: var(--mass-text);
 }
 
 .abdeckung-hebel {
@@ -851,13 +876,13 @@ code {
   background: var(--kern-color-layout-background-level-1);
 }
 
-.rote-linie h3 {
+.rote-linie h2 {
   margin: 0 0 var(--kern-metric-space-x-small);
 }
 
 .rote-linie p {
   margin: 0;
-  max-width: var(--kern-736);
+  max-width: var(--mass-text);
 }
 
 /* ============================================================
@@ -883,7 +908,7 @@ code {
   margin: var(--kern-metric-space-x-small) 0 0;
   font-size: var(--kern-font-size-14);
   color: var(--kern-color-layout-text-muted);
-  max-width: var(--kern-736);
+  max-width: var(--mass-text);
 }
 
 /* Hinweis zum Status der Uebersetzung */
@@ -894,5 +919,5 @@ code {
   background: var(--kern-color-layout-background-level-1);
   font-size: var(--kern-font-size-14);
   color: var(--kern-color-layout-text-muted);
-  max-width: var(--kern-736);
+  max-width: var(--mass-text);
 }

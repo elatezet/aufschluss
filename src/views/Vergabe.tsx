@@ -34,9 +34,9 @@ function Betriebssicht() {
         und wird je Verfahren neu zusammengesucht.
       </p>
 
-      <h3 className="kern-heading-small abschnitt-titel">
+      <h2 className="kern-heading-small abschnitt-titel">
         Eignungsprofil {BETRIEB.name}
-      </h3>
+      </h2>
       <ul className="nachweis-liste">
         {NACHWEISE.map((n) => {
           const hat = BETRIEB.hat.has(n.id);
@@ -56,9 +56,9 @@ function Betriebssicht() {
         })}
       </ul>
 
-      <h3 className="kern-heading-small abschnitt-titel">
+      <h2 className="kern-heading-small abschnitt-titel">
         Passende Ausschreibungen
-      </h3>
+      </h2>
       <ul className="ausschreibungen">
         {AUSSCHREIBUNGEN.map((a) => {
           const fehlt = a.gefordert.filter((g) => !BETRIEB.hat.has(g));
@@ -183,7 +183,7 @@ function Stellensicht() {
       </p>
 
       <div className="rote-linie">
-        <h3 className="kern-heading-small">Was wir bewusst nicht bauen</h3>
+        <h2 className="kern-heading-small">Was wir bewusst nicht bauen</h2>
         <p>
           Eine Suche nach passenden Unternehmen gibt es nicht. Wen eine
           Vergabestelle anspricht, darf keine Software vorsortieren: bei

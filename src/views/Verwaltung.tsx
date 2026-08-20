@@ -61,7 +61,7 @@ function Gegenueberstellung() {
           .filter((p) => p.amtlich || p.alltag)
           .map((p) => (
             <div className="gegenueber-zeile" key={p.titel}>
-              <h3 className="gegenueber-titel kern-heading-small">{p.titel}</h3>
+              <h2 className="gegenueber-titel kern-heading-small">{p.titel}</h2>
               <div className="gegenueber-paar">
                 <p lang="de">{p.amtlich}</p>
                 <p lang="de" className="gegenueber-alltag">
