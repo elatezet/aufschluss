@@ -13,7 +13,8 @@ const BESCHREIBUNG =
   "freigegebenen Alltagssprache-Paaren, ein Renderer erzeugt daraus die " +
   "Ausgaben. Links speisen zwei Fälle ein, der Bescheid und die " +
   "Eignungsnachweise in der Vergabe. Rechts entstehen vier Ausgaben: " +
-  "rechtssicherer Volltext, Alltagssprache, Maschinenformat und die " +
+  "rechtssicherer Volltext, Alltagssprache, eine englische Fassung, " +
+  "Maschinenformat und die " +
   "Ansichten für die Sachbearbeitung. Sprachmodelle arbeiten nur im " +
   "Compiler zur Bauzeit, nie zur Laufzeit.";
 
@@ -167,7 +168,7 @@ export function Architektur({ hervorheben }: { hervorheben?: Fall }) {
 
           {[
             ["Rechtssicherer Volltext", "unverändert verbindlich", 36],
-            ["Alltagssprache", "gemessen 9,6 auf 6,5", 108],
+            ["Alltagssprache und Englisch", "gemessen 9,6 auf 6,5", 108],
             ["Maschinenformat", "Fristen in Kalender und Wallet", 180],
             ["Verwaltungsansichten", "Vorschau und Auskunft", 252],
           ].map(([titel, unter, y]) => (

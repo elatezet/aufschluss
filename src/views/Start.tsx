@@ -13,7 +13,7 @@ const EINSTIEGE: Einstieg[] = [
     route: "bescheid",
     titel: "Der Bescheid",
     stand: "gebaut",
-    text: "Zwei Musterfälle, jeder dreimal aus demselben Datensatz ausgegeben: rechtssicherer Volltext, Alltagssprache und Maschinenformat. Die Bewilligung und die Rückforderung, bei der Unverständlichkeit Geld kostet.",
+    text: "Zwei Musterfälle, jeder viermal aus demselben Datensatz ausgegeben: rechtssicherer Volltext, Alltagssprache, Englisch und Maschinenformat. Die Bewilligung und die Rückforderung, bei der Unverständlichkeit Geld kostet.",
   },
   {
     route: "empfaenger",

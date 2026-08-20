@@ -257,15 +257,15 @@ export function Bescheid() {
   return (
     <>
       <h1 className="kern-heading-large">
-        Ein Wohngeld-Bescheid, dreimal aus demselben Datensatz ausgegeben
+        Ein Wohngeld-Bescheid, viermal aus demselben Datensatz ausgegeben
       </h1>
       <p className="einleitung">
         Der Bescheid existiert hier als strukturierter, offener Datensatz
-        (JSON-Schema v0). Aus dieser einen Quelle entstehen deterministisch: der
-        rechtssichere Volltext, eine Alltagssprache-Fassung und ein
-        Maschinenformat. Kein Text wird zur Laufzeit generiert, beide
-        Sprachfassungen kommen aus denselben Feldern und juristisch
-        freigegebenen Textbaustein-Paaren.
+        (JSON-Schema v0). Aus dieser einen Quelle entstehen deterministisch der
+        rechtssichere Volltext, eine Fassung in Alltagssprache, eine englische
+        Fassung und ein Maschinenformat. Kein Text wird zur Laufzeit generiert:
+        alle Sprachfassungen kommen aus denselben Feldern und aus geprüften
+        Textbausteinen.
       </p>
       <FallSchalter />
       <div className="tabs" role="tablist" aria-label="Ansichten des Bescheids">
